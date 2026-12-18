@@ -63,7 +63,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
-  # Render builds this image on deploy. Catch a broken Dockerfile here first.
+  # Railway builds this image on deploy. Catch a broken Dockerfile here first.
   docker:
     runs-on: ubuntu-latest
     steps:

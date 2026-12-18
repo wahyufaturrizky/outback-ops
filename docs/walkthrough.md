@@ -63,5 +63,5 @@ has a button on the sign-in page. The password is `demo1234`.
 
 - **Light and dark.** The sun or moon in the top bar switches theme. Charts, the map and the 3D scene follow.
 - **Reduced motion.** With reduced motion turned on in the operating system, the sign-in scene stands still.
-- **The first visit on Render** can take up to a minute while the free API wakes. The sign-in page starts waking it at once
+- **The first visit to the hosted demo** can take longer while the free API wakes. The sign-in page starts waking it at once
   and shows **Waking the server…** until it answers, then **Server ready**.

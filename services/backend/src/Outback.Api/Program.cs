@@ -19,7 +19,7 @@ using Outback.Api.Features.WorkOrders;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Render tells the container which port to listen on.
+// The host tells the container which port to listen on.
 if (Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } port) builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));

@@ -13,7 +13,7 @@ system would still need.
 | .NET backend | .NET 10 (long-term support), ASP.NET Core minimal APIs, EF Core and PostgreSQL. |
 | Auth with roles, login and register | Email and password with ASP.NET Core's `PasswordHasher`, JWT bearer tokens, six roles mapped to permissions. |
 | RBAC with free Microsoft sign-in | Microsoft Entra ID proves who someone is. Their role lives in our database, so it works for any Microsoft account and costs nothing. See [Microsoft sign-in](#microsoft-sign-in). |
-| Neon, GitHub, Vercel | Neon for PostgreSQL, GitHub Actions for CI, Vercel for the web app. The API is on Render, because Vercel cannot run .NET. See [journal scenario 2](ai-journal.md#2-vercel-cannot-run-net). |
+| Neon, GitHub, Vercel | Neon for PostgreSQL, GitHub Actions for CI, Vercel for the web app. The API is on Railway, because Vercel cannot run .NET and Render needs a card. See journal scenarios [2](ai-journal.md#2-vercel-cannot-run-net) and [10](ai-journal.md#10-no-card-for-the-api). |
 
 ## Roles and permissions
 
@@ -141,5 +141,5 @@ Units follow Australian practice: oil in barrels, gas in GJ and TJ, water in kL.
 | Emissions method | NGER methods per source, and an auditor's sign-off |
 | Refresh tokens | Tokens last 12 hours. Production would use short tokens with refresh, or a cookie session |
 | Offline field use | A field app that works without coverage and syncs later |
-| A hosted model in production | The Render demo has none. Production would pick a provider with an Australian region and a no-training agreement |
-| Data residency | Render has no Australian region. A production system for an Australian operator would run in Australia |
+| A hosted model in production | The hosted demo has none. Production would pick a provider with an Australian region and a no-training agreement |
+| Data residency | Railway's nearest region to Australia is Singapore. A production system for an Australian operator would run in Australia |

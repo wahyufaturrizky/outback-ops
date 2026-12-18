@@ -21,7 +21,7 @@ const queryClient = new QueryClient({
     queries: {
       staleTime: 20_000,
       refetchOnWindowFocus: true,
-      // A 4xx will not fix itself; a cold Render container (no response yet) or a 5xx might.
+      // A 4xx will not fix itself; a sleeping API container (no response yet) or a 5xx might.
       retry: (count, error) => {
         const status = (error as AxiosError).response?.status
         return count < 3 && (status === undefined || status >= 500)

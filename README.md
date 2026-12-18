@@ -213,10 +213,16 @@ cd services/backend && ASSISTANT_EVALS=1 dotnet test --filter AssistantEvals
 | Part | Where | Set up |
 | --- | --- | --- |
 | Web | Vercel | Import the repository with the root directory `apps/web`. Set `VITE_API_URL` to the API's URL. |
-| API | Render, Docker | New → Blueprint → this repository. [`render.yaml`](render.yaml) creates it. Set `DATABASE_URL` and `Cors__Origins` in the dashboard. Render generates `Jwt__Key`. The assistant's hosted model is optional. |
-| Database | Neon | Region Singapore, next to Render's. Use the direct connection string, not `-pooler`. |
+| API | Railway, Docker, free plan, Singapore | One service, `outback-ops-api`, built from the Dockerfile. [`railway.json`](services/backend/railway.json) sets the builder and health check. Variables: `DATABASE_URL`, `Jwt__Key`, `Cors__Origins`, `Microsoft__Tenant`, and optionally the assistant's hosted model. |
+| Database | Neon | Region Singapore, next to the API. Use the direct connection string, not `-pooler`. |
 
-Secrets are typed into Render and Vercel by hand. None are in this repository. Render and Vercel deploy `main` on every push. The free API sleeps when idle, so the first visit after a quiet period takes up to a minute.
+Secrets are typed into Railway and Vercel by hand. None are in this repository. Vercel deploys `main` on every push. The API is deployed from a checkout:
+
+```bash
+railway up services/backend --path-as-root --service outback-ops-api
+```
+
+The free API sleeps when idle, so the first visit after a quiet period takes a little longer.
 
 ## Where things are
 

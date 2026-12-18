@@ -75,7 +75,7 @@ const register = registerForm.handleSubmit((v) => run(() => session.register(v.n
 const signInAs = (address: string) => run(() => session.login(address, 'demo1234'))
 const microsoft = () => run(async () => session.microsoft(await signInWithMicrosoft(config.data.value!)))
 
-// The free Render plan sleeps. Wake it while the visitor is still looking at the scene.
+// The free API host sleeps. Wake it while the visitor is still looking at the scene.
 onMounted(async () => {
   for (let i = 0; i < 20; i++) {
     try {

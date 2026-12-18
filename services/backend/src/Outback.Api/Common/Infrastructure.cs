@@ -82,7 +82,7 @@ public class CurrentUser(IHttpContextAccessor http, AppDb db)
 public static class Database
 {
     /// <summary>
-    /// Accepts both a key-value connection string and the postgresql:// URL that Neon and Render hand out.
+    /// Accepts both a key-value connection string and the postgresql:// URL that Neon and other hosts hand out.
     /// </summary>
     public static string ConnectionString(IConfiguration config)
     {

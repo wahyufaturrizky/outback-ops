@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios'
 import type { Problem } from './types'
 
-/** Empty in development (the Vite proxy forwards /api), the Render URL in production. */
+/** Empty in development (the Vite proxy forwards /api), the Railway URL in production. */
 export const apiBase = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
 const TOKEN_KEY = 'outback.token'

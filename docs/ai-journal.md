@@ -17,6 +17,7 @@ The AI writes most of the code. My part is to set the direction, approve or reje
 | 7 | [Checking every page in a real browser](#7-checking-every-page-in-a-real-browser) | Five bugs found that the type checker could not see |
 | 8 | [Where the secrets go](#8-where-the-secrets-go) | Typed into Render and Vercel by me, never in chat |
 | 9 | [An assistant, copied from my previous project](#9-an-assistant-copied-from-my-previous-project) | Same design, two chips and two buttons |
+| 10 | [No card for the API](#10-no-card-for-the-api) | Moved from Render to Railway |
 
 ## 18 December 2026
 
@@ -137,4 +138,25 @@ One held-out case still fails: the answer to "I raised a work order myself. Who 
 **Decision: accepted.** The assistant works with no model at all, which is how the free Render API runs unless I add a hosted one.
 
 **Lesson:** the same design behaves differently with different data. Here the model had more tools to call, and it called them all.
+
+### 10. No card for the API
+
+Deploying showed that Render was not free of a card after all. Its Blueprint, `render.yaml`, was refused with `need_payment_info`, and the dashboard took a $1 card check for a free web service.
+
+> hmmm they still charge $1 try find look for a no-card host for the API instead
+
+**The AI proposed** three hosts after checking current sources, since card policies change often: Railway's free plan, Back4app Containers (0.25 CPU and 256 MB, tight for .NET) and a Hugging Face Space (public code, and reports of a restricted free tier).
+
+**Decision: Railway**, in Singapore next to Neon. `render.yaml` became `services/backend/railway.json`.
+
+Two snags on the way:
+
+| Snag | Fix |
+| --- | --- |
+| Neither Render's nor Railway's GitHub app could read the private repository | The API is uploaded from a checkout with `railway up` instead of built from GitHub |
+| The first deploy failed: "Your plan can only deploy to a single region" | Adding Singapore had not removed the default region, Amsterdam. Removed it |
+
+The rule from scenario 8 held throughout. The AI set every variable that is not secret and generated the JWT key inside a command, so nobody saw it. I pasted the database URL into Railway myself.
+
+**Lesson:** "free" and "no card" are different promises. Check the second one before choosing a host.
 

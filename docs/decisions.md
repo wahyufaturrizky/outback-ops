@@ -30,7 +30,7 @@ The stack and the reason for each choice. The story behind them is in the [AI jo
 | Sessions | JWT bearer tokens | The web and the API are on different hosts. |
 | Roles | One role per user, mapped to permissions in code | Endpoints check a permission, never a role name, so a new role is one line. |
 | Microsoft sign-in | Entra ID token checked by the API, role kept in our database | Works for any Microsoft account. New users are Viewers until an admin promotes them. |
-| Live telemetry | SignalR | Built into ASP.NET Core and works on Render. |
+| Live telemetry | SignalR | Built into ASP.NET Core and works on Railway. |
 | Errors | Problem details (RFC 9457) | One error format for every endpoint. |
 | Concurrency | PostgreSQL `xmin` as a row version | The second person to act on a stale record gets a 409, not a silent overwrite. |
 | Tests | xUnit with `WebApplicationFactory` against a real PostgreSQL | The workflows and permission rules are where mistakes cost most, so they are tested through HTTP. |
@@ -44,7 +44,7 @@ The stack and the reason for each choice. The story behind them is in the [AI jo
 | Guides | Markdown files embedded in the API, with an audience line per guide | Reviewed like code, shipped in the Docker image, filtered by role before search. |
 | Data | Read-only tools that run as the person asking | The model cannot see more than the person could open. |
 | Checks | Requests to act refused by pattern, figures checked against the evidence | Small models sometimes agree to act, or make up a number. Code catches both. |
-| Without a model | Answers from the same tools, and quotes from the guides | The free Render API has no model unless one is configured. |
+| Without a model | Answers from the same tools, and quotes from the guides | The free hosted API has no model unless one is configured. |
 | Evaluation | 16 cases with held-out ones, written to `docs/evals.md` | A smoke test that shows when a change makes answers worse. |
 
 ## Hosting
@@ -52,9 +52,9 @@ The stack and the reason for each choice. The story behind them is in the [AI jo
 | Part | Where | Note |
 | --- | --- | --- |
 | Web | Vercel | Deploys from GitHub. |
-| API | Render, Docker, free plan, Singapore | Sleeps when idle. The sign-in page wakes it. Singapore is Render's nearest region to Australia. |
+| API | Railway, Docker, free plan, Singapore | No card needed. Sleeps when idle, and the sign-in page wakes it. Singapore is the nearest region to Australia. |
 | Database | Neon, Singapore | Next to the API. The direct connection string, not the pooled one. |
-| CI | GitHub Actions | Builds and tests both apps, and builds the Docker image, on every push. Render and Vercel deploy `main` themselves. |
+| CI | GitHub Actions | Builds and tests both apps, and builds the Docker image, on every push. Vercel deploys `main` itself. The API is deployed with `railway up`. |
 
 ## Versions
 
