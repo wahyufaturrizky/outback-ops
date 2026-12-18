@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Outback.Api/Outback.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Outback.Api.Tests/Outback.Api.Tests.csproj" />
+  </Folder>
+</Solution>

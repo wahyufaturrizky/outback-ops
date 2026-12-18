@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Signing in…</title>
+  </head>
+  <body>
+    <p style="font-family: system-ui, sans-serif; padding: 24px">Signing in with Microsoft…</p>
+    <script type="module">
+      import { broadcastResponseToMainFrame } from '@azure/msal-browser/redirect-bridge'
+      broadcastResponseToMainFrame().catch(() => window.close())
+    </script>
+  </body>
+</html>

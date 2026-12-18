@@ -1,0 +1,3252 @@
+{
+    "openapi": "3.1.1",
+    "info": {
+        "title": "Outback.Api | v1",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:5080/"
+        }
+    ],
+    "paths": {
+        "/api/health": {
+            "get": {
+                "tags": [
+                    "Health"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AnonymousTypeOfstringAndstring"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/emissions": {
+            "get": {
+                "tags": [
+                    "Emissions"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmissionsSummary"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/config": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AuthConfigView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/microsoft": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MicrosoftInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/fields": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FieldView"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/wells": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/WellRow"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/wells/{id}": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WellDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/wells/{id}/dynacard": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DynaCardView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/telemetry": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Reading"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/alarms": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "parameters": [
+                    {
+                        "name": "open",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AlarmView"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/alarms/{id}/acknowledge": {
+            "post": {
+                "tags": [
+                    "Operations"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AlarmView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dashboard": {
+            "get": {
+                "tags": [
+                    "Operations"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DashboardView"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/work-orders": {
+            "get": {
+                "tags": [
+                    "Work orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/WorkOrderStatus"
+                        }
+                    },
+                    {
+                        "name": "wellId",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/WorkOrderRow"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Work orders"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WorkOrderInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/work-orders/{id}": {
+            "get": {
+                "tags": [
+                    "Work orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WorkOrderDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/work-orders/{id}/{action}": {
+            "post": {
+                "tags": [
+                    "Work orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "action",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActionInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WorkOrderDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/permits": {
+            "get": {
+                "tags": [
+                    "Permits to work"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/PermitStatus"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PermitRow"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Permits to work"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermitInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/permits/{id}": {
+            "get": {
+                "tags": [
+                    "Permits to work"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PermitDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/permits/{id}/{action}": {
+            "post": {
+                "tags": [
+                    "Permits to work"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "action",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActionInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PermitDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/hse/summary": {
+            "get": {
+                "tags": [
+                    "HSE"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HseSummary"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/hse/incidents": {
+            "get": {
+                "tags": [
+                    "HSE"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/IncidentStatus"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/IncidentRow"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "HSE"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IncidentInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/hse/incidents/{id}": {
+            "get": {
+                "tags": [
+                    "HSE"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IncidentDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/hse/incidents/{id}/{action}": {
+            "post": {
+                "tags": [
+                    "HSE"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "action",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActionInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IncidentDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/roles": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/RoleOption"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/users": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/UserRow"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/users/{id}/role": {
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoleInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRow"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/audit": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AuditRow"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/assistant": {
+            "get": {
+                "tags": [
+                    "Assistant"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssistantStatus"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Assistant"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AssistantQuestion"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssistantAnswer"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ActionInput": {
+                "required": [
+                    "note",
+                    "gasTestLelPercent",
+                    "rootCause",
+                    "actions"
+                ],
+                "type": "object",
+                "properties": {
+                    "note": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "gasTestLelPercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "null",
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "rootCause": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "actions": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    }
+                }
+            },
+            "ActionView": {
+                "required": [
+                    "action",
+                    "label",
+                    "noteRequired",
+                    "tone"
+                ],
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "noteRequired": {
+                        "type": "boolean"
+                    },
+                    "tone": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AlarmSeverity": {
+                "enum": [
+                    "Low",
+                    "Medium",
+                    "High",
+                    "Critical"
+                ]
+            },
+            "AlarmView": {
+                "required": [
+                    "id",
+                    "wellId",
+                    "wellCode",
+                    "fieldCode",
+                    "severity",
+                    "message",
+                    "raisedAt",
+                    "acknowledgedBy",
+                    "acknowledgedAt"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "wellCode": {
+                        "type": "string"
+                    },
+                    "fieldCode": {
+                        "type": "string"
+                    },
+                    "severity": {
+                        "$ref": "#/components/schemas/AlarmSeverity"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "raisedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "acknowledgedBy": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "acknowledgedAt": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "date-time"
+                    }
+                }
+            },
+            "AnonymousTypeOfstringAndstring": {
+                "required": [
+                    "status",
+                    "database"
+                ],
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "database": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    }
+                }
+            },
+            "AssistantAnswer": {
+                "required": [
+                    "text",
+                    "outcome",
+                    "model",
+                    "sources",
+                    "lookedUp"
+                ],
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "outcome": {
+                        "$ref": "#/components/schemas/AssistantOutcome"
+                    },
+                    "model": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AssistantSource"
+                        }
+                    },
+                    "lookedUp": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "AssistantOutcome": {
+                "enum": [
+                    "Model",
+                    "Lookup",
+                    "ReadOnly",
+                    "NotFound"
+                ]
+            },
+            "AssistantQuestion": {
+                "required": [
+                    "question",
+                    "earlier"
+                ],
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string"
+                    },
+                    "earlier": {
+                        "type": [
+                            "null",
+                            "array"
+                        ],
+                        "items": {
+                            "$ref": "#/components/schemas/AssistantTurn"
+                        }
+                    }
+                }
+            },
+            "AssistantSource": {
+                "required": [
+                    "guide",
+                    "section",
+                    "text"
+                ],
+                "type": "object",
+                "properties": {
+                    "guide": {
+                        "type": "string"
+                    },
+                    "section": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AssistantStatus": {
+                "required": [
+                    "model",
+                    "suggestions"
+                ],
+                "type": "object",
+                "properties": {
+                    "model": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "suggestions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "AssistantTurn": {
+                "required": [
+                    "question",
+                    "answer"
+                ],
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string"
+                    },
+                    "answer": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AuditRow": {
+                "required": [
+                    "id",
+                    "entityType",
+                    "entityId",
+                    "action",
+                    "note",
+                    "actorName",
+                    "at"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int64"
+                    },
+                    "entityType": {
+                        "type": "string"
+                    },
+                    "entityId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "note": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "actorName": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "AuthConfigView": {
+                "required": [
+                    "microsoftEnabled",
+                    "microsoftClientId",
+                    "microsoftTenant"
+                ],
+                "type": "object",
+                "properties": {
+                    "microsoftEnabled": {
+                        "type": "boolean"
+                    },
+                    "microsoftClientId": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "microsoftTenant": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    }
+                }
+            },
+            "CardPoint": {
+                "required": [
+                    "position",
+                    "load"
+                ],
+                "type": "object",
+                "properties": {
+                    "position": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "load": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "DashboardView": {
+                "required": [
+                    "asOf",
+                    "oilBbl",
+                    "gasTj",
+                    "waterKl",
+                    "waterCutPercent",
+                    "uptimePercent",
+                    "deferredBbl",
+                    "wellsByStatus",
+                    "openAlarms",
+                    "openWorkOrders",
+                    "activePermits",
+                    "daysSinceLostTime",
+                    "dates",
+                    "trend",
+                    "alarms",
+                    "wells"
+                ],
+                "type": "object",
+                "properties": {
+                    "asOf": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "oilBbl": {
+                        "$ref": "#/components/schemas/Kpi"
+                    },
+                    "gasTj": {
+                        "$ref": "#/components/schemas/Kpi"
+                    },
+                    "waterKl": {
+                        "$ref": "#/components/schemas/Kpi"
+                    },
+                    "waterCutPercent": {
+                        "$ref": "#/components/schemas/Kpi"
+                    },
+                    "uptimePercent": {
+                        "$ref": "#/components/schemas/Kpi"
+                    },
+                    "deferredBbl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "wellsByStatus": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "pattern": "^-?(?:0|[1-9]\\d*)$",
+                            "type": [
+                                "integer",
+                                "string"
+                            ],
+                            "format": "int32"
+                        }
+                    },
+                    "openAlarms": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "openWorkOrders": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "activePermits": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "daysSinceLostTime": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "dates": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    "trend": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FieldSeries"
+                        }
+                    },
+                    "alarms": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AlarmView"
+                        }
+                    },
+                    "wells": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/WellRow"
+                        }
+                    }
+                }
+            },
+            "Diagnosis": {
+                "required": [
+                    "condition",
+                    "label",
+                    "explanation",
+                    "recommendation",
+                    "fillagePercent",
+                    "confidence",
+                    "suggestedPriority"
+                ],
+                "type": "object",
+                "properties": {
+                    "condition": {
+                        "$ref": "#/components/schemas/PumpCondition"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "explanation": {
+                        "type": "string"
+                    },
+                    "recommendation": {
+                        "type": "string"
+                    },
+                    "fillagePercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "confidence": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "suggestedPriority": {
+                        "$ref": "#/components/schemas/Priority"
+                    }
+                }
+            },
+            "DynaCardView": {
+                "required": [
+                    "wellId",
+                    "wellCode",
+                    "strokeLengthM",
+                    "strokesPerMin",
+                    "surface",
+                    "pump",
+                    "diagnosis"
+                ],
+                "type": "object",
+                "properties": {
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "wellCode": {
+                        "type": "string"
+                    },
+                    "strokeLengthM": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "strokesPerMin": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "surface": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CardPoint"
+                        }
+                    },
+                    "pump": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CardPoint"
+                        }
+                    },
+                    "diagnosis": {
+                        "$ref": "#/components/schemas/Diagnosis"
+                    }
+                }
+            },
+            "EmissionPoint": {
+                "required": [
+                    "month",
+                    "combustionT",
+                    "flaringT",
+                    "ventingT",
+                    "fugitiveT",
+                    "totalT",
+                    "productionTj",
+                    "intensityKgPerGj"
+                ],
+                "type": "object",
+                "properties": {
+                    "month": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "combustionT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "flaringT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "ventingT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "fugitiveT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "totalT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "productionTj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "intensityKgPerGj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "EmissionsSummary": {
+                "required": [
+                    "last12MonthsT",
+                    "previous12MonthsT",
+                    "intensityKgPerGj",
+                    "previousIntensityKgPerGj",
+                    "methaneSharePercent",
+                    "openLeaks",
+                    "thresholdT",
+                    "baselineDeclinePercent",
+                    "months",
+                    "facilities"
+                ],
+                "type": "object",
+                "properties": {
+                    "last12MonthsT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "previous12MonthsT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "intensityKgPerGj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "previousIntensityKgPerGj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "methaneSharePercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "openLeaks": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "thresholdT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "baselineDeclinePercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "months": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EmissionPoint"
+                        }
+                    },
+                    "facilities": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FacilityView"
+                        }
+                    }
+                }
+            },
+            "FacilityView": {
+                "required": [
+                    "fieldId",
+                    "code",
+                    "name",
+                    "state",
+                    "last12MonthsT",
+                    "baselineT",
+                    "covered",
+                    "headroomT",
+                    "intensityKgPerGj",
+                    "methaneSharePercent",
+                    "leaksFound",
+                    "leaksRepaired"
+                ],
+                "type": "object",
+                "properties": {
+                    "fieldId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "last12MonthsT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "baselineT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "covered": {
+                        "type": "boolean"
+                    },
+                    "headroomT": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "intensityKgPerGj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "methaneSharePercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "leaksFound": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "leaksRepaired": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    }
+                }
+            },
+            "FieldSeries": {
+                "required": [
+                    "fieldCode",
+                    "fieldName",
+                    "oilBbl",
+                    "gasTj"
+                ],
+                "type": "object",
+                "properties": {
+                    "fieldCode": {
+                        "type": "string"
+                    },
+                    "fieldName": {
+                        "type": "string"
+                    },
+                    "oilBbl": {
+                        "type": "array",
+                        "items": {
+                            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                            "type": [
+                                "number",
+                                "string"
+                            ],
+                            "format": "double"
+                        }
+                    },
+                    "gasTj": {
+                        "type": "array",
+                        "items": {
+                            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                            "type": [
+                                "number",
+                                "string"
+                            ],
+                            "format": "double"
+                        }
+                    }
+                }
+            },
+            "FieldView": {
+                "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "basin",
+                    "state",
+                    "lat",
+                    "lng",
+                    "wells"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "basin": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "lat": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "lng": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "wells": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    }
+                }
+            },
+            "HistoryView": {
+                "required": [
+                    "action",
+                    "note",
+                    "actorName",
+                    "at"
+                ],
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string"
+                    },
+                    "note": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "actorName": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "HseSummary": {
+                "required": [
+                    "daysSinceLostTime",
+                    "trifr",
+                    "ltifr",
+                    "openIncidents",
+                    "nearMisses12m",
+                    "spilledKl12m",
+                    "byType",
+                    "months"
+                ],
+                "type": "object",
+                "properties": {
+                    "daysSinceLostTime": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "trifr": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "ltifr": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "openIncidents": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "nearMisses12m": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "spilledKl12m": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "byType": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "pattern": "^-?(?:0|[1-9]\\d*)$",
+                            "type": [
+                                "integer",
+                                "string"
+                            ],
+                            "format": "int32"
+                        }
+                    },
+                    "months": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MonthCount"
+                        }
+                    }
+                }
+            },
+            "IncidentDetail": {
+                "required": [
+                    "incident",
+                    "description",
+                    "spillVolumeKl",
+                    "rootCause",
+                    "actions",
+                    "history",
+                    "actionsAllowed"
+                ],
+                "type": "object",
+                "properties": {
+                    "incident": {
+                        "$ref": "#/components/schemas/IncidentRow"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "spillVolumeKl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "null",
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "rootCause": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "actions": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "history": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/HistoryView"
+                        }
+                    },
+                    "actionsAllowed": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActionView"
+                        }
+                    }
+                }
+            },
+            "IncidentInput": {
+                "required": [
+                    "fieldId",
+                    "wellId",
+                    "type",
+                    "severity",
+                    "title",
+                    "description",
+                    "occurredAt",
+                    "lostTime",
+                    "recordable",
+                    "spillVolumeKl"
+                ],
+                "type": "object",
+                "properties": {
+                    "fieldId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "wellId": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "uuid"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/IncidentType"
+                    },
+                    "severity": {
+                        "$ref": "#/components/schemas/IncidentSeverity"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "occurredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "lostTime": {
+                        "type": "boolean"
+                    },
+                    "recordable": {
+                        "type": "boolean"
+                    },
+                    "spillVolumeKl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "null",
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "IncidentRow": {
+                "required": [
+                    "id",
+                    "reference",
+                    "title",
+                    "type",
+                    "severity",
+                    "status",
+                    "fieldCode",
+                    "wellCode",
+                    "occurredAt",
+                    "lostTime",
+                    "recordable",
+                    "reportedBy",
+                    "investigator"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/IncidentType"
+                    },
+                    "severity": {
+                        "$ref": "#/components/schemas/IncidentSeverity"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/IncidentStatus"
+                    },
+                    "fieldCode": {
+                        "type": "string"
+                    },
+                    "wellCode": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "occurredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "lostTime": {
+                        "type": "boolean"
+                    },
+                    "recordable": {
+                        "type": "boolean"
+                    },
+                    "reportedBy": {
+                        "type": "string"
+                    },
+                    "investigator": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    }
+                }
+            },
+            "IncidentSeverity": {
+                "enum": [
+                    "Low",
+                    "Moderate",
+                    "High",
+                    "Critical"
+                ]
+            },
+            "IncidentStatus": {
+                "enum": [
+                    "Reported",
+                    "Investigating",
+                    "Closed"
+                ]
+            },
+            "IncidentType": {
+                "enum": [
+                    "Injury",
+                    "NearMiss",
+                    "Spill",
+                    "GasRelease",
+                    "VehicleWildlife",
+                    "Environmental",
+                    "PropertyDamage"
+                ]
+            },
+            "Kpi": {
+                "required": [
+                    "value",
+                    "previous"
+                ],
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "previous": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "LiftType": {
+                "enum": [
+                    "RodPump",
+                    "Esp",
+                    "GasLift",
+                    "Flowing"
+                ]
+            },
+            "LinkView": {
+                "required": [
+                    "id",
+                    "reference",
+                    "title",
+                    "status"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LoginInput": {
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "MicrosoftInput": {
+                "required": [
+                    "idToken"
+                ],
+                "type": "object",
+                "properties": {
+                    "idToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "MonthCount": {
+                "required": [
+                    "month",
+                    "incidents",
+                    "nearMisses",
+                    "recordables"
+                ],
+                "type": "object",
+                "properties": {
+                    "month": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "incidents": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "nearMisses": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "recordables": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    }
+                }
+            },
+            "PermitDetail": {
+                "required": [
+                    "permit",
+                    "description",
+                    "hazards",
+                    "controls",
+                    "gasTestRequired",
+                    "gasTestLelPercent",
+                    "workOrderId",
+                    "history",
+                    "actions"
+                ],
+                "type": "object",
+                "properties": {
+                    "permit": {
+                        "$ref": "#/components/schemas/PermitRow"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "hazards": {
+                        "type": "string"
+                    },
+                    "controls": {
+                        "type": "string"
+                    },
+                    "gasTestRequired": {
+                        "type": "boolean"
+                    },
+                    "gasTestLelPercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "null",
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "workOrderId": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "uuid"
+                    },
+                    "history": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/HistoryView"
+                        }
+                    },
+                    "actions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActionView"
+                        }
+                    }
+                }
+            },
+            "PermitInput": {
+                "required": [
+                    "wellId",
+                    "workOrderId",
+                    "type",
+                    "description",
+                    "hazards",
+                    "controls",
+                    "gasTestRequired",
+                    "validFrom",
+                    "validTo"
+                ],
+                "type": "object",
+                "properties": {
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "workOrderId": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "uuid"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/PermitType"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "hazards": {
+                        "type": "string"
+                    },
+                    "controls": {
+                        "type": "string"
+                    },
+                    "gasTestRequired": {
+                        "type": "boolean"
+                    },
+                    "validFrom": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "validTo": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "PermitRow": {
+                "required": [
+                    "id",
+                    "reference",
+                    "type",
+                    "status",
+                    "wellId",
+                    "wellCode",
+                    "fieldCode",
+                    "workOrderReference",
+                    "requestedBy",
+                    "validFrom",
+                    "validTo",
+                    "updatedAt"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/PermitType"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PermitStatus"
+                    },
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "wellCode": {
+                        "type": "string"
+                    },
+                    "fieldCode": {
+                        "type": "string"
+                    },
+                    "workOrderReference": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "requestedBy": {
+                        "type": "string"
+                    },
+                    "validFrom": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "validTo": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "PermitStatus": {
+                "enum": [
+                    "Requested",
+                    "HseChecked",
+                    "Approved",
+                    "Active",
+                    "Closed",
+                    "Rejected"
+                ]
+            },
+            "PermitType": {
+                "enum": [
+                    "HotWork",
+                    "ColdWork",
+                    "ConfinedSpace",
+                    "ElectricalIsolation",
+                    "WorkingAtHeight",
+                    "Excavation"
+                ]
+            },
+            "Priority": {
+                "enum": [
+                    "Low",
+                    "Medium",
+                    "High",
+                    "Critical"
+                ]
+            },
+            "ProductionPoint": {
+                "required": [
+                    "date",
+                    "oilBbl",
+                    "gasGj",
+                    "waterKl",
+                    "hoursOn"
+                ],
+                "type": "object",
+                "properties": {
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "oilBbl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "gasGj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "waterKl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "hoursOn": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "PumpCondition": {
+                "enum": [
+                    "Normal",
+                    "FluidPound",
+                    "GasInterference",
+                    "ValveLeak"
+                ]
+            },
+            "Reading": {
+                "required": [
+                    "wellId",
+                    "code",
+                    "at",
+                    "running",
+                    "spm",
+                    "motorLoadPct",
+                    "tubingKpa",
+                    "casingKpa",
+                    "flowTempC",
+                    "oilBpd",
+                    "gasGjd",
+                    "waterKld"
+                ],
+                "type": "object",
+                "properties": {
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "running": {
+                        "type": "boolean"
+                    },
+                    "spm": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "motorLoadPct": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "tubingKpa": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "casingKpa": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "flowTempC": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "oilBpd": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "gasGjd": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "waterKld": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "RegisterInput": {
+                "required": [
+                    "name",
+                    "email",
+                    "password"
+                ],
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Role": {
+                "enum": [
+                    "Viewer",
+                    "FieldOperator",
+                    "ProductionEngineer",
+                    "HseOfficer",
+                    "OperationsSupervisor",
+                    "Admin"
+                ]
+            },
+            "RoleInput": {
+                "required": [
+                    "role"
+                ],
+                "type": "object",
+                "properties": {
+                    "role": {
+                        "$ref": "#/components/schemas/Role"
+                    }
+                }
+            },
+            "RoleOption": {
+                "required": [
+                    "role",
+                    "label",
+                    "permissions"
+                ],
+                "type": "object",
+                "properties": {
+                    "role": {
+                        "$ref": "#/components/schemas/Role"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "SessionView": {
+                "required": [
+                    "token",
+                    "expiresAt",
+                    "user"
+                ],
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string"
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/UserView"
+                    }
+                }
+            },
+            "UserRow": {
+                "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "title",
+                    "role",
+                    "roleLabel",
+                    "microsoft",
+                    "createdAt",
+                    "lastSignInAt"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/Role"
+                    },
+                    "roleLabel": {
+                        "type": "string"
+                    },
+                    "microsoft": {
+                        "type": "boolean"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "lastSignInAt": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "date-time"
+                    }
+                }
+            },
+            "UserView": {
+                "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "title",
+                    "role",
+                    "roleLabel",
+                    "permissions",
+                    "microsoft"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": [
+                            "null",
+                            "string"
+                        ]
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/Role"
+                    },
+                    "roleLabel": {
+                        "type": "string"
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "microsoft": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "WellDetail": {
+                "required": [
+                    "well",
+                    "strokeLengthM",
+                    "spudDate",
+                    "production",
+                    "alarms",
+                    "workOrders",
+                    "permits",
+                    "diagnosis"
+                ],
+                "type": "object",
+                "properties": {
+                    "well": {
+                        "$ref": "#/components/schemas/WellRow"
+                    },
+                    "strokeLengthM": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "spudDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "production": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProductionPoint"
+                        }
+                    },
+                    "alarms": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AlarmView"
+                        }
+                    },
+                    "workOrders": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LinkView"
+                        }
+                    },
+                    "permits": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LinkView"
+                        }
+                    },
+                    "diagnosis": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Diagnosis"
+                            }
+                        ]
+                    }
+                }
+            },
+            "WellRow": {
+                "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "fieldCode",
+                    "fieldName",
+                    "basin",
+                    "type",
+                    "lift",
+                    "status",
+                    "condition",
+                    "lat",
+                    "lng",
+                    "depthM",
+                    "strokesPerMin",
+                    "oilBbl",
+                    "gasGj",
+                    "waterKl",
+                    "waterCutPercent"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "fieldCode": {
+                        "type": "string"
+                    },
+                    "fieldName": {
+                        "type": "string"
+                    },
+                    "basin": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/WellType"
+                    },
+                    "lift": {
+                        "$ref": "#/components/schemas/LiftType"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/WellStatus"
+                    },
+                    "condition": {
+                        "$ref": "#/components/schemas/PumpCondition"
+                    },
+                    "lat": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "lng": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "depthM": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)$",
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "format": "int32"
+                    },
+                    "strokesPerMin": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "oilBbl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "gasGj": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "waterKl": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "waterCutPercent": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "WellStatus": {
+                "enum": [
+                    "Producing",
+                    "Alarm",
+                    "Maintenance",
+                    "ShutIn"
+                ]
+            },
+            "WellType": {
+                "enum": [
+                    "Oil",
+                    "Gas",
+                    "CoalSeamGas"
+                ]
+            },
+            "WorkOrderDetail": {
+                "required": [
+                    "workOrder",
+                    "description",
+                    "estimatedHours",
+                    "history",
+                    "actions"
+                ],
+                "type": "object",
+                "properties": {
+                    "workOrder": {
+                        "$ref": "#/components/schemas/WorkOrderRow"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "estimatedHours": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "null",
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    },
+                    "history": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/HistoryView"
+                        }
+                    },
+                    "actions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActionView"
+                        }
+                    }
+                }
+            },
+            "WorkOrderInput": {
+                "required": [
+                    "wellId",
+                    "title",
+                    "description",
+                    "priority",
+                    "type",
+                    "dueDate",
+                    "estimatedHours"
+                ],
+                "type": "object",
+                "properties": {
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "priority": {
+                        "$ref": "#/components/schemas/Priority"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/WorkOrderType"
+                    },
+                    "dueDate": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "date"
+                    },
+                    "estimatedHours": {
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                        "type": [
+                            "null",
+                            "number",
+                            "string"
+                        ],
+                        "format": "double"
+                    }
+                }
+            },
+            "WorkOrderRow": {
+                "required": [
+                    "id",
+                    "reference",
+                    "title",
+                    "wellId",
+                    "wellCode",
+                    "fieldCode",
+                    "priority",
+                    "type",
+                    "status",
+                    "raisedBy",
+                    "dueDate",
+                    "createdAt",
+                    "updatedAt"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "wellId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "wellCode": {
+                        "type": "string"
+                    },
+                    "fieldCode": {
+                        "type": "string"
+                    },
+                    "priority": {
+                        "$ref": "#/components/schemas/Priority"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/WorkOrderType"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/WorkOrderStatus"
+                    },
+                    "raisedBy": {
+                        "type": "string"
+                    },
+                    "dueDate": {
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "format": "date"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "WorkOrderStatus": {
+                "enum": [
+                    "Raised",
+                    "Reviewed",
+                    "Approved",
+                    "InProgress",
+                    "Completed",
+                    "Rejected"
+                ]
+            },
+            "WorkOrderType": {
+                "enum": [
+                    "Corrective",
+                    "Preventive",
+                    "Predictive"
+                ]
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Health"
+        },
+        {
+            "name": "Emissions"
+        },
+        {
+            "name": "Auth"
+        },
+        {
+            "name": "Operations"
+        },
+        {
+            "name": "Work orders"
+        },
+        {
+            "name": "Permits to work"
+        },
+        {
+            "name": "HSE"
+        },
+        {
+            "name": "Admin"
+        },
+        {
+            "name": "Assistant"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+# Dependencies and builds
+node_modules/
+dist/
+bin/
+obj/
+TestResults/
+*.tsbuildinfo
+
+# Secrets: real values live in Render and Vercel, never in git
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Claude Code personal settings
+.claude/settings.local.json
