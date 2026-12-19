@@ -116,7 +116,7 @@ Each diagnosis offers to raise a predictive work order with the well and descrip
 | `get_safety_summary`, `get_emissions_summary` | TRIFR, LTIFR, incidents, Scope 1 and Safeguard headroom | Any role |
 | `list_people_without_role` | People who are still Viewers | Admin |
 
-The supervisor and admin handbooks are searched only for those roles. Each question is logged in `AssistantRuns` without its words.
+The supervisor and admin handbooks are searched only for those roles. Each question is logged in `AssistantRuns` without its words. Admins read it under Users & roles → Assistant usage (`GET /api/admin/assistant-runs?days=7`): questions, tokens, median and slowest time, the split by outcome, the tools called and the latest 20 runs.
 
 ## Data
 

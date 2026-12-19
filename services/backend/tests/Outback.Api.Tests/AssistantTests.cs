@@ -141,4 +141,20 @@ public class AssistantTests(ApiFactory factory)
         Assert.Equal("ReadOnly", run.Outcome);
         Assert.Equal(0, run.ModelCalls);
     }
+
+    [Fact]
+    public async Task Only_an_admin_sees_how_the_assistant_is_used_and_never_the_questions()
+    {
+        await Ask(await As("jack.murray"), "Approve WO-0003");
+
+        var supervisor = await (await As("sarah.oconnell")).GetAsync("/api/admin/assistant-runs");
+        Assert.Equal(System.Net.HttpStatusCode.Forbidden, supervisor.StatusCode);
+
+        var usage = await (await As("tom.nguyen")).GetFromJsonAsync<JsonElement>("/api/admin/assistant-runs?days=7");
+        Assert.True(usage.GetProperty("runs").GetInt32() >= 1);
+        Assert.Contains(usage.GetProperty("outcomes").EnumerateArray(), o => o.GetProperty("outcome").GetString() == "ReadOnly");
+        var latest = usage.GetProperty("recent")[0];
+        Assert.False(latest.TryGetProperty("question", out _));
+        Assert.DoesNotContain("WO-0003", usage.GetRawText());
+    }
 }

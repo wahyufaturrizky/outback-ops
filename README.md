@@ -89,7 +89,7 @@ An assistant on every page answers two kinds of question: how things work ("When
 - **It does not invent figures.** Every number in a written answer must appear in the guides or the data it looked up. If not, the model gets one more try, and then the answer is withheld.
 - **It works without a model.** The chips and any well or record named in a question are answered straight from the data, and how-to questions are quoted from the guide.
 
-The guides are Markdown files in [`Features/Assistant/Knowledge`](services/backend/src/Outback.Api/Features/Assistant/Knowledge). Search combines word matching (BM25) with meaning (embeddings) when an embedding model is available. Each question is logged with its outcome, model, tools, calls, tokens and time, but not its words. A person can ask 30 questions every 10 minutes. [`docs/evals.md`](docs/evals.md) has the latest evaluation against a real model.
+The guides are Markdown files in [`Features/Assistant/Knowledge`](services/backend/src/Outback.Api/Features/Assistant/Knowledge). Search combines word matching (BM25) with meaning (embeddings) when an embedding model is available. Each question is logged with its outcome, model, tools, calls, tokens and time, but not its words. An admin sees the totals, the split by outcome and the latest 20 questions under **Users & roles → Assistant usage**. A person can ask 30 questions every 10 minutes. [`docs/evals.md`](docs/evals.md) has the latest evaluation against a real model.
 
 ## Who did what
 

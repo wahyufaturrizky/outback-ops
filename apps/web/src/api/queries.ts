@@ -23,6 +23,7 @@ export const keys = {
   users: ['admin', 'users'] as const,
   roles: ['admin', 'roles'] as const,
   audit: ['admin', 'audit'] as const,
+  assistantRuns: (days: number) => ['admin', 'assistant-runs', days] as const,
 }
 
 export const useAuthConfig = () =>
@@ -75,6 +76,12 @@ export const useEmissions = () => useQuery({ queryKey: keys.emissions, queryFn: 
 export const useUsers = () => useQuery({ queryKey: keys.users, queryFn: () => get<T.UserRow[]>('/admin/users') })
 export const useRoles = () => useQuery({ queryKey: keys.roles, queryFn: () => get<T.RoleOption[]>('/admin/roles'), staleTime: Infinity })
 export const useAudit = () => useQuery({ queryKey: keys.audit, queryFn: () => get<T.AuditRow[]>('/admin/audit') })
+export const useAssistantUsage = (days: MaybeRefOrGetter<number>, enabled: MaybeRefOrGetter<boolean>) =>
+  useQuery({
+    queryKey: computed(() => keys.assistantRuns(toValue(days))),
+    queryFn: () => get<T.AssistantUsage>('/admin/assistant-runs', { days: toValue(days) }),
+    enabled: computed(() => toValue(enabled)),
+  })
 
 /**
  * Runs a POST and refreshes the queries it affects. Each workflow page uses this for create and for every action button.

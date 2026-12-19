@@ -181,6 +181,19 @@ export interface HistoryItem {
   at: string
 }
 
+/** How the assistant has been used. The questions themselves are never stored. */
+export interface AssistantUsage {
+  days: number
+  runs: number
+  inputTokens: number
+  outputTokens: number
+  medianMs: number
+  slowestMs: number
+  outcomes: { outcome: string; runs: number; modelCalls: number; inputTokens: number; outputTokens: number; medianMs: number; slowestMs: number }[]
+  tools: { tool: string; calls: number }[]
+  recent: { id: number; at: string; outcome: string; model: string | null; tools: string[]; modelCalls: number; inputTokens: number; outputTokens: number; durationMs: number }[]
+}
+
 export type WorkOrderStatus = 'Raised' | 'Reviewed' | 'Approved' | 'InProgress' | 'Completed' | 'Rejected'
 export type WorkOrderType = 'Corrective' | 'Preventive' | 'Predictive'
 
