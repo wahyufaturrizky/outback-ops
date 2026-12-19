@@ -91,6 +91,10 @@ An assistant on every page answers two kinds of question: how things work ("When
 
 The guides are Markdown files in [`Features/Assistant/Knowledge`](services/backend/src/Outback.Api/Features/Assistant/Knowledge). Search combines word matching (BM25) with meaning (embeddings) when an embedding model is available. Each question is logged with its outcome, model, tools, calls, tokens and time, but not its words. A person can ask 30 questions every 10 minutes. [`docs/evals.md`](docs/evals.md) has the latest evaluation against a real model.
 
+## Who did what
+
+I set the problem, the scope, the stack, the hosting and the rules, and reviewed every change. Claude Code wrote most of the code, the tests and the first drafts of the docs. The split, area by area, is in [docs/who-did-what.md](docs/who-did-what.md), and the decisions with my own prompts are in [docs/ai-journal.md](docs/ai-journal.md).
+
 ## What happens when things go wrong
 
 | Situation | Result | Where |
@@ -224,6 +228,30 @@ railway up services/backend --path-as-root --service outback-ops-api
 
 The free API sleeps when idle, so the first visit after a quiet period takes a little longer.
 
+### From a commit to production
+
+```mermaid
+flowchart LR
+  dev["Change on a laptop<br/>schema change = new EF migration"] --> push["git push"]
+  push --> ci["GitHub Actions<br/>API tests on PostgreSQL<br/>web typecheck, tests, build<br/>Docker image build"]
+  push --> vercel["Vercel builds main<br/>web is live"]
+  ci -->|"green"| up["railway up"]
+  up --> image["Railway builds the image"]
+  image --> start["New container starts<br/>1. migrations run on Neon<br/>2. demo data topped up"]
+  start --> health{"/api/health<br/>within 300 s?"}
+  health -->|"yes"| live["Traffic moves to the new API"]
+  health -->|"no"| old["Old API keeps serving"]
+```
+
+| Step | What happens | Why in this order |
+| --- | --- | --- |
+| 1. Migration | `dotnet ef migrations add <Name>` writes a migration next to the code. It is reviewed in the same commit. | The schema and the code that needs it travel together. |
+| 2. Checks | GitHub Actions runs the API tests against a real PostgreSQL, so every migration is applied from empty on every push. | A broken migration fails here, before Neon sees it. |
+| 3. API | `railway up` builds the image. On start, `Program.cs` applies pending migrations, then the seed. Railway only switches traffic once `/api/health` answers. | The database must have the new shape before any code uses it. |
+| 4. Web | Vercel deploys `main` on every push. | The web app only calls the API, so it goes last, or at the same time when the API is unchanged. |
+
+Vercel does not wait for Railway. So a change is shipped in two steps when the web needs a new API: first the API and an additive migration (new columns and endpoints, nothing removed), then the web. Removing a column or an endpoint waits for a later release, once nothing uses it. Neon's point-in-time restore is the way back from a bad migration.
+
 ## Where things are
 
 | Path | Contents |
@@ -241,6 +269,7 @@ The free API sleeps when idle, so the first visit after a quiet period takes a l
 | [`docs/evals.md`](docs/evals.md) | The assistant's latest evaluation |
 | [`services/backend/tests`](services/backend/tests/Outback.Api.Tests) | Workflow, permission, gas test, role-change and assistant tests, and the evaluation cases |
 | [`docs/ai-journal.md`](docs/ai-journal.md) | How AI was used, and what was challenged |
+| [`docs/who-did-what.md`](docs/who-did-what.md) | Which parts are mine and which are Claude's |
 
 ## Author
 
