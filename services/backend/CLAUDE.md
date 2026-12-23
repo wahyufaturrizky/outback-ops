@@ -9,4 +9,6 @@
 - Workflow rules live in each feature's `Steps` table (`Common/Workflow.cs`). Add a step there, not an ad hoc endpoint.
 - Enums are stored as text: never `OrderBy` an enum, rank it in the query.
 - Schema change: `dotnet ef migrations add <Name> -o Data/Migrations`. Migrations run at startup.
-- After changing routes, re-export `docs/api/openapi.json` from `/openapi/v1.json`.
+- After changing an endpoint, run the tests: `Exported_contract_matches_the_code` fails and leaves the new contract in
+  `TestResults/outback-api.yml`. Copy it to `docs/api/`. Declare an endpoint's own refusals with `.ProducesProblem(404)`;
+  400, 401 and 403 are added by `Common/ApiContract.cs`.

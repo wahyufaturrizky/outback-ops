@@ -26,6 +26,6 @@ public static class AssistantEndpoints
             if (earlier.Length > 3 || earlier.Any(t => t.Question is not { Length: > 0 and <= 500 } || t.Answer is not { Length: > 0 and <= 4000 }))
                 throw AppException.Invalid("Send at most the last three questions and answers.");
             return await assistant.AskAsync(question, earlier, ct);
-        }).RequireRateLimiting(RateLimit);
+        }).RequireRateLimiting(RateLimit).ProducesProblem(429);
     }
 }

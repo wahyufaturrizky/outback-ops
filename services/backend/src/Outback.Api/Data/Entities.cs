@@ -84,6 +84,7 @@ public class Alarm
     public Guid? AcknowledgedById { get; set; }
     public User? AcknowledgedBy { get; set; }
     public DateTimeOffset? AcknowledgedAt { get; set; }
+    [Timestamp] public uint Version { get; set; }
 }
 
 public enum Priority { Low, Medium, High, Critical }

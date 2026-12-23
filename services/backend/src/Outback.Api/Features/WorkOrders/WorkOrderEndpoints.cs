@@ -35,9 +35,9 @@ public static class WorkOrderEndpoints
             if (status is not null) q = q.Where(w => w.Status == status);
             if (wellId is not null) q = q.Where(w => w.WellId == wellId);
             return await Rows(q.OrderByDescending(w => w.UpdatedAt));
-        });
+        }).ProducesProblem(400);
 
-        g.MapGet("/{id:guid}", async (Guid id, AppDb db, CurrentUser me) => await Detail(db, me, id));
+        g.MapGet("/{id:guid}", async (Guid id, AppDb db, CurrentUser me) => await Detail(db, me, id)).ProducesProblem(404);
 
         g.MapPost("/", async (WorkOrderInput input, AppDb db, CurrentUser me) =>
         {
@@ -53,8 +53,8 @@ public static class WorkOrderEndpoints
             db.WorkOrders.Add(wo);
             db.Activities.Add(Workflow.Record("WorkOrder", wo.Id, "raised", user, null));
             await db.SaveChangesAsync();
-            return Results.Created($"/api/work-orders/{wo.Id}", await Detail(db, me, wo.Id));
-        }).RequireAuthorization(Permission.RaiseWorkOrder);
+            return TypedResults.Created($"/api/work-orders/{wo.Id}", await Detail(db, me, wo.Id));
+        }).RequireAuthorization(Permission.RaiseWorkOrder).ProducesProblem(404);
 
         g.MapPost("/{id:guid}/{action}", async (Guid id, string action, ActionInput input, AppDb db, CurrentUser me) =>
         {
@@ -66,7 +66,7 @@ public static class WorkOrderEndpoints
             db.Activities.Add(Workflow.Record("WorkOrder", wo.Id, Workflow.Words(step.To.ToString()), user, input.Note));
             await db.SaveChangesAsync();
             return await Detail(db, me, id);
-        });
+        }).WithSteps(Steps).ProducesProblem(404).ProducesProblem(409);
     }
 
     private static async Task<WorkOrderRow[]> Rows(IQueryable<WorkOrder> q) =>

@@ -55,6 +55,6 @@ public static class EmissionsEndpoints
 
     public static void Map(IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/emissions", SummaryAsync).WithTags("Emissions").RequireAuthorization(Permission.ViewOperations);
+        app.MapGet("/api/emissions", SummaryAsync).WithTags("Emissions").RequireAuthorization(Permission.ViewOperations).ProducesProblem(404);
     }
 }

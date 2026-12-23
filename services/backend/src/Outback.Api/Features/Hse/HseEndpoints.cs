@@ -61,9 +61,9 @@ public static class HseEndpoints
             var q = db.Incidents.AsQueryable();
             if (status is not null) q = q.Where(i => i.Status == status);
             return await Rows(q.OrderByDescending(i => i.OccurredAt));
-        });
+        }).ProducesProblem(400);
 
-        g.MapGet("/incidents/{id:guid}", async (Guid id, AppDb db, CurrentUser me) => await Detail(db, me, id));
+        g.MapGet("/incidents/{id:guid}", async (Guid id, AppDb db, CurrentUser me) => await Detail(db, me, id)).ProducesProblem(404);
 
         g.MapPost("/incidents", async (IncidentInput input, AppDb db, CurrentUser me) =>
         {
@@ -86,8 +86,8 @@ public static class HseEndpoints
             db.Incidents.Add(incident);
             db.Activities.Add(Workflow.Record("Incident", incident.Id, "reported", user, null));
             await db.SaveChangesAsync();
-            return Results.Created($"/api/hse/incidents/{incident.Id}", await Detail(db, me, incident.Id));
-        }).RequireAuthorization(Permission.ReportIncident);
+            return TypedResults.Created($"/api/hse/incidents/{incident.Id}", await Detail(db, me, incident.Id));
+        }).RequireAuthorization(Permission.ReportIncident).ProducesProblem(404);
 
         g.MapPost("/incidents/{id:guid}/{action}", async (Guid id, string action, ActionInput input, AppDb db, CurrentUser me) =>
         {
@@ -108,7 +108,7 @@ public static class HseEndpoints
             db.Activities.Add(Workflow.Record("Incident", incident.Id, Workflow.Words(step.To.ToString()), user, input.Note));
             await db.SaveChangesAsync();
             return await Detail(db, me, id);
-        });
+        }).WithSteps(Steps).ProducesProblem(404).ProducesProblem(409);
     }
 
     private static async Task<IncidentRow[]> Rows(IQueryable<Incident> q) =>

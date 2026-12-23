@@ -24,7 +24,7 @@ The stack and the reason for each choice. The story behind them is in the [AI jo
 | Need | Choice | Why |
 | --- | --- | --- |
 | Runtime | .NET 10 (LTS), ASP.NET Core minimal APIs | A client requirement. Long-term support runs to November 2028. |
-| Shape | One service, one folder per feature | Nothing here needs to scale apart. |
+| Shape | One service, one folder per feature | Nothing here needs to scale apart yet. [The scaling decision](scaling.md) covers the limits and when to split. |
 | Data | EF Core with Npgsql, migrations applied at start | Neon is plain PostgreSQL. |
 | Passwords | `PasswordHasher` from ASP.NET Core Identity | A proven hash, without Identity's tables. |
 | Sessions | JWT bearer tokens | The web and the API are on different hosts. |
@@ -32,6 +32,7 @@ The stack and the reason for each choice. The story behind them is in the [AI jo
 | Microsoft sign-in | Entra ID token checked by the API, role kept in our database | Works for any Microsoft account. New users are Viewers until an admin promotes them. |
 | Live telemetry | SignalR | Built into ASP.NET Core and works on Railway. |
 | Errors | Problem details (RFC 9457) | One error format for every endpoint. |
+| Contract | [OpenAPI as YAML](api/README.md), generated from the code | A test compares the committed file with the code, so it cannot fall behind. YAML is easier to review than JSON. |
 | Concurrency | PostgreSQL `xmin` as a row version | The second person to act on a stale record gets a 409, not a silent overwrite. |
 | Tests | xUnit with `WebApplicationFactory` against a real PostgreSQL | The workflows and permission rules are where mistakes cost most, so they are tested through HTTP. |
 

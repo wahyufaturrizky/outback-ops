@@ -76,8 +76,9 @@ stateDiagram-v2
 
 Incidents go Reported → Investigating → Closed, and closing needs a root cause and actions.
 
-Concurrent edits are caught with PostgreSQL's `xmin` as a version column: the second person to act on a stale record
-gets a 409 and a message to reload.
+Concurrent edits are caught with PostgreSQL's `xmin` as a version column on work orders, permits, incidents and alarms:
+the second person to save gets a 409 and a message to reload. Tests hold two requests at the same row to prove it for
+work orders and alarms.
 
 ## Pump diagnosis
 

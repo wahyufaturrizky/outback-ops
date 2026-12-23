@@ -1,4 +1,4 @@
-// Shapes returned by the .NET API. The contract is docs/api/openapi.json; these are written by hand to match it.
+// Shapes returned by the .NET API. The contract is docs/api/outback-api.yml; these are written by hand to match it.
 
 export type Role = 'Viewer' | 'FieldOperator' | 'ProductionEngineer' | 'HseOfficer' | 'OperationsSupervisor' | 'Admin'
 

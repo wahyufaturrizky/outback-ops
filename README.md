@@ -100,7 +100,7 @@ I set the problem, the scope, the stack, the hosting and the rules, and reviewed
 | Situation | Result | Where |
 | --- | --- | --- |
 | Someone approves a work order or permit they raised | Refused: someone else has to | `Workflow.Resolve` |
-| Two people act on the same record | The second gets `409` and a message to reload | `xmin` row version, `ProblemHandler` |
+| Two people act on the same work order, permit, incident or alarm | The second gets `409` and a message to reload | `xmin` row version, `ProblemHandler` |
 | A step is taken out of order, such as approving before review | `409` that says the record's current status | `Workflow.Resolve` |
 | A role tries an action it does not have | `403` that names the role and the action | `Permissions`, `Workflow.Resolve` |
 | The gas test reads 10% LEL or more | The permit stays where it is: ventilate and test again | `PermitEndpoints` |
@@ -135,7 +135,7 @@ cd apps/web && pnpm install && pnpm dev
 | Open | For |
 | --- | --- |
 | http://localhost:5173 | The app. Choose a demo account to sign in. |
-| http://localhost:5080/openapi/v1.json | The API contract |
+| http://localhost:5080/openapi/v1.yaml | The API contract |
 
 The API creates and fills the database on its first start. To reset the demo data, run `docker compose down -v` and start again.
 
@@ -265,9 +265,10 @@ Vercel does not wait for Railway. So a change is shipped in two steps when the w
 | [`docs/solution.md`](docs/solution.md) | Roles, workflows, pump diagnosis, Microsoft sign-in, and what is not built |
 | [`docs/walkthrough.md`](docs/walkthrough.md) | The "Try this" steps with expected results |
 | [`docs/decisions.md`](docs/decisions.md) | Each library and service, why, and its version |
-| [`docs/api/openapi.json`](docs/api/openapi.json) | The API contract |
+| [`docs/scaling.md`](docs/scaling.md) | Limits of the single service, and when to split it |
+| [`docs/api`](docs/api/README.md) | The API contract as an OpenAPI file, and its errors |
 | [`docs/evals.md`](docs/evals.md) | The assistant's latest evaluation |
-| [`services/backend/tests`](services/backend/tests/Outback.Api.Tests) | Workflow, permission, gas test, role-change and assistant tests, and the evaluation cases |
+| [`services/backend/tests`](services/backend/tests/Outback.Api.Tests) | Workflow, permission, simultaneous save, gas test, role-change, contract and assistant tests, and the evaluation cases |
 | [`docs/ai-journal.md`](docs/ai-journal.md) | How AI was used, and what was challenged |
 | [`docs/who-did-what.md`](docs/who-did-what.md) | Which parts are mine and which are Claude's |
 

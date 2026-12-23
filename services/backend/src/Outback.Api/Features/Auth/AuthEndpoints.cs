@@ -36,7 +36,7 @@ public static class AuthEndpoints
             if (check == PasswordVerificationResult.Failed) throw new AppException(401, wrong);
             if (check == PasswordVerificationResult.SuccessRehashNeeded) user.PasswordHash = hasher.HashPassword(user, input.Password!);
             return await StartSession(user, db, tokens);
-        });
+        }).ProducesProblem(401);
 
         g.MapPost("/register", async (RegisterInput input, AppDb db, IPasswordHasher<User> hasher, TokenIssuer tokens) =>
         {
@@ -53,7 +53,7 @@ public static class AuthEndpoints
             db.Users.Add(user);
             db.Activities.Add(Workflow.Record("User", user.Id, "registered", user, null));
             return await StartSession(user, db, tokens);
-        });
+        }).ProducesProblem(409);
 
         g.MapPost("/microsoft", async (MicrosoftInput input, AppDb db, MicrosoftTokenValidator validator, TokenIssuer tokens, CancellationToken ct) =>
         {
@@ -69,7 +69,7 @@ public static class AuthEndpoints
                 db.Activities.Add(Workflow.Record("User", user.Id, "registered with Microsoft", user, null));
             }
             return await StartSession(user, db, tokens);
-        });
+        }).ProducesProblem(401).ProducesProblem(409);
 
         g.MapGet("/me", async (CurrentUser me) => View(await me.GetAsync())).RequireAuthorization();
     }

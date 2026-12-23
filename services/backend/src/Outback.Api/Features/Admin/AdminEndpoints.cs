@@ -42,7 +42,7 @@ public static class AdminEndpoints
             user.Role = input.Role;
             await db.SaveChangesAsync();
             return new UserRow(user.Id, user.Name, user.Email, user.Title, user.Role, Permission.Label(user.Role), user.MicrosoftId != null, user.CreatedAt, user.LastSignInAt);
-        }).RequireAuthorization(Permission.ManageUsers);
+        }).RequireAuthorization(Permission.ManageUsers).ProducesProblem(404).ProducesProblem(409);
 
         g.MapGet("/audit", async (AppDb db, string? type) =>
         {
@@ -68,7 +68,7 @@ public static class AdminEndpoints
                 tools.SelectMany(t => t).GroupBy(t => t).OrderByDescending(t => t.Count()).ThenBy(t => t.Key)
                     .Select(t => new AssistantToolRow(t.Key, t.Count())).ToArray(),
                 runs.Take(20).Select((r, i) => new AssistantRunRow(r.Id, r.At, r.Outcome, r.Model, tools[i], r.ModelCalls, r.InputTokens, r.OutputTokens, r.DurationMs)).ToArray());
-        }).RequireAuthorization(Permission.ManageUsers);
+        }).RequireAuthorization(Permission.ManageUsers).ProducesProblem(400);
     }
 
     private static int Median(IEnumerable<int> values)

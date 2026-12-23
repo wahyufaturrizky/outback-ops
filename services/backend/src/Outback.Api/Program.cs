@@ -25,7 +25,7 @@ if (Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } port) builder.
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ProblemHandler>();
-builder.Services.AddOpenApi();
+builder.Services.AddApiContract();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddDbContext<AppDb>(o => o.UseNpgsql(Database.ConnectionString(builder.Configuration)));
 
@@ -104,16 +104,18 @@ app.UseAuthorization();
 app.UseRateLimiter();
 
 app.MapOpenApi();
-app.MapGet("/api/health", async (AppDb db) => new { status = "ok", database = await db.Database.CanConnectAsync() ? "ok" : "down" })
+app.MapOpenApi("/openapi/{documentName}.yaml");
+var api = app.MapGroup("").WithCommonRefusals();
+api.MapGet("/api/health", async (AppDb db) => new { status = "ok", database = await db.Database.CanConnectAsync() ? "ok" : "down" })
     .WithTags("Health");
-AuthEndpoints.Map(app);
-OperationsEndpoints.Map(app);
-WorkOrderEndpoints.Map(app);
-PermitEndpoints.Map(app);
-HseEndpoints.Map(app);
-EmissionsEndpoints.Map(app);
-AdminEndpoints.Map(app);
-AssistantEndpoints.Map(app);
+AuthEndpoints.Map(api);
+OperationsEndpoints.Map(api);
+WorkOrderEndpoints.Map(api);
+PermitEndpoints.Map(api);
+HseEndpoints.Map(api);
+EmissionsEndpoints.Map(api);
+AdminEndpoints.Map(api);
+AssistantEndpoints.Map(api);
 app.MapHub<TelemetryHub>("/hubs/telemetry");
 
 if (app.Configuration.GetValue("Database:MigrateOnStart", true))

@@ -54,14 +54,14 @@ public static class OperationsEndpoints
                 workOrders.Select(w => new LinkView(w.Id, WorkOrders.WorkOrderEndpoints.Ref(w.Number), w.Title, w.Status.ToString())).ToArray(),
                 permits.Select(p => new LinkView(p.Id, Permits.PermitEndpoints.Ref(p.Number), Workflow.Words(p.Type.ToString()), p.Status.ToString())).ToArray(),
                 well.Lift == LiftType.RodPump ? DynaCard.Diagnose(well) : null);
-        });
+        }).ProducesProblem(404);
 
         g.MapGet("/wells/{id:guid}/dynacard", async (Guid id, AppDb db) =>
         {
             var well = await db.Wells.FindAsync(id) ?? throw AppException.NotFound("The well");
             if (well.Lift != LiftType.RodPump) throw AppException.Invalid("Only rod pump wells have a dynamometer card.");
             return DynaCard.For(well);
-        });
+        }).ProducesProblem(400).ProducesProblem(404);
 
         g.MapGet("/telemetry", (TelemetryState state) => state.Latest.Values.OrderBy(r => r.Code));
 
@@ -70,7 +70,7 @@ public static class OperationsEndpoints
             var q = db.Alarms.AsQueryable();
             if (open == true) q = q.Where(a => a.AcknowledgedAt == null);
             return await AlarmViews(q.OrderBy(a => a.AcknowledgedAt != null).ThenByDescending(SeverityRank).ThenByDescending(a => a.RaisedAt).Take(100));
-        });
+        }).ProducesProblem(400);
 
         g.MapPost("/alarms/{id:guid}/acknowledge", async (Guid id, AppDb db, CurrentUser me) =>
         {
@@ -82,7 +82,7 @@ public static class OperationsEndpoints
             db.Activities.Add(Workflow.Record("Alarm", alarm.Id, "acknowledged", user, alarm.Message));
             await db.SaveChangesAsync();
             return (await AlarmViews(db.Alarms.Where(a => a.Id == id))).Single();
-        }).RequireAuthorization(Permission.AcknowledgeAlarms);
+        }).RequireAuthorization(Permission.AcknowledgeAlarms).ProducesProblem(404).ProducesProblem(409);
 
         g.MapGet("/dashboard", DashboardAsync);
     }

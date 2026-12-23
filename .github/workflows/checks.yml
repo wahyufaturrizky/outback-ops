@@ -42,6 +42,12 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --no-restore -warnaserror
       - run: dotnet test --no-build
+      # Kept even when the tests fail, because an outdated contract is one reason they do.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outback-api
+          path: services/backend/TestResults/outback-api.yml
 
   web:
     runs-on: ubuntu-latest

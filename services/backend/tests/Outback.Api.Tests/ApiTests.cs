@@ -182,4 +182,101 @@ public class ApiTests(ApiFactory factory)
         Assert.Equal("FluidPound", card.GetProperty("diagnosis").GetProperty("condition").GetString());
         Assert.Equal(HttpStatusCode.Unauthorized, (await factory.CreateClient().GetAsync("/api/dashboard")).StatusCode);
     }
+
+    /// <summary>Both people pass the status check before either has saved, so only the row version can stop the second one.</summary>
+    [Fact]
+    public async Task Two_decisions_on_a_work_order_at_the_same_moment_leave_one()
+    {
+        var jack = await As("jack.murray@demo.outback.test");
+        var priya = await As("priya.sharma@demo.outback.test");
+        var sarah = await As("sarah.oconnell@demo.outback.test");
+        var created = await jack.PostAsJsonAsync("/api/work-orders", new
+        {
+            wellId = await WellId(jack, "GDG-04"), title = "Replace the stuffing box", description = "Weeping at the polished rod.", priority = "Low", type = "Corrective",
+        }, Json);
+        var id = (await Body(created)).GetProperty("workOrder").GetProperty("id").GetGuid();
+        (await priya.PostAsJsonAsync($"/api/work-orders/{id}/review", new { }, Json)).EnsureSuccessStatusCode();
+
+        await OnlyOneWins($"""SELECT 1 FROM "WorkOrders" WHERE "Id" = {id} FOR UPDATE""",
+            () => sarah.PostAsJsonAsync($"/api/work-orders/{id}/approve", new { }, Json),
+            () => priya.PostAsJsonAsync($"/api/work-orders/{id}/reject", new { note = "Not needed" }, Json));
+
+        // Raised, reviewed and one decision: the refused one left nothing behind.
+        Assert.Equal(3, (await Body(await jack.GetAsync($"/api/work-orders/{id}"))).GetProperty("history").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task Two_people_acknowledging_an_alarm_at_the_same_moment_leave_one()
+    {
+        var jack = await As("jack.murray@demo.outback.test");
+        var priya = await As("priya.sharma@demo.outback.test");
+        var id = (await jack.GetFromJsonAsync<JsonElement>("/api/alarms?open=true"))[0].GetProperty("id").GetGuid();
+
+        await OnlyOneWins($"""SELECT 1 FROM "Alarms" WHERE "Id" = {id} FOR UPDATE""",
+            () => jack.PostAsync($"/api/alarms/{id}/acknowledge", null),
+            () => priya.PostAsync($"/api/alarms/{id}/acknowledge", null));
+
+        using var db = Db();
+        Assert.Equal(1, await db.Activities.CountAsync(a => a.EntityType == "Alarm" && a.EntityId == id));
+    }
+
+    [Theory]
+    [InlineData("jack.murray", false)]
+    [InlineData("priya.sharma", false)]
+    [InlineData("kirra.thompson", false)]
+    [InlineData("sarah.oconnell", true)]
+    public async Task Accounts_stay_with_admins_and_the_audit_log_with_those_who_may_read_it(string who, bool mayReadAudit)
+    {
+        var client = await As($"{who}@demo.outback.test");
+        Assert.Equal(mayReadAudit ? HttpStatusCode.OK : HttpStatusCode.Forbidden, (await client.GetAsync("/api/admin/audit")).StatusCode);
+
+        var users = await client.GetAsync("/api/admin/users");
+        Assert.Equal(HttpStatusCode.Forbidden, users.StatusCode);
+        Assert.DoesNotContain("@demo.outback.test", await users.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.Forbidden,
+            (await client.PutAsJsonAsync($"/api/admin/users/{Guid.NewGuid()}/role", new { role = "Admin" }, Json)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Refusals_before_the_endpoint_runs_are_problem_details_too()
+    {
+        var anonymous = await factory.CreateClient().GetAsync("/api/admin/users");
+        var wrongRole = await (await As("jack.murray@demo.outback.test")).GetAsync("/api/admin/users");
+        foreach (var (res, status) in new[] { (anonymous, 401), (wrongRole, 403) })
+        {
+            Assert.Equal(status, (int)res.StatusCode);
+            Assert.Equal("application/problem+json", res.Content.Headers.ContentType?.MediaType);
+            Assert.Equal(status, (await Body(res)).GetProperty("status").GetInt32());
+        }
+    }
+
+    private static AppDb Db() => new(new DbContextOptionsBuilder<AppDb>().UseNpgsql(ApiFactory.ConnectionString).Options);
+
+    /// <summary>
+    /// Locks the row, waits until both requests have read it and are queued to save, then lets go. This makes the race
+    /// happen every time instead of now and then.
+    /// </summary>
+    private static async Task OnlyOneWins(FormattableString lockRow, Func<Task<HttpResponseMessage>> first, Func<Task<HttpResponseMessage>> second)
+    {
+        using var db = Db();
+        await using var hold = await db.Database.BeginTransactionAsync();
+        await db.Database.ExecuteSqlAsync(lockRow);
+
+        var requests = new[] { first(), second() };
+        using var watcher = Db();
+        var waiting = 0;
+        for (var i = 0; i < 200 && waiting < 2; i++)
+        {
+            await Task.Delay(50);
+            waiting = await watcher.Database.SqlQueryRaw<int>(
+                """SELECT count(*)::int AS "Value" FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'""").SingleAsync();
+        }
+        await hold.RollbackAsync();
+        var results = await Task.WhenAll(requests);
+
+        Assert.Equal(2, waiting);
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.OK);
+        var refused = Assert.Single(results, r => r.StatusCode == HttpStatusCode.Conflict);
+        Assert.Equal("Someone else changed this record a moment ago. Reload it and try again.", (await Body(refused)).GetProperty("detail").GetString());
+    }
 }

@@ -18,6 +18,7 @@ The AI writes most of the code. My part is to set the direction, approve or reje
 | 8 | [Where the secrets go](#8-where-the-secrets-go) | Typed into Render and Vercel by me, never in chat |
 | 9 | [An assistant, copied from my previous project](#9-an-assistant-copied-from-my-previous-project) | Same design, two chips and two buttons |
 | 10 | [No card for the API](#10-no-card-for-the-api) | Moved from Render to Railway |
+| 11 | [A review of my previous project, applied here](#11-a-review-of-my-previous-project-applied-here) | Adapted, not copied. One real bug found |
 
 ## 18 December 2026
 
@@ -160,3 +161,30 @@ The rule from scenario 8 held throughout. The AI set every variable that is not 
 
 **Lesson:** "free" and "no card" are different promises. Check the second one before choosing a host.
 
+## 23 December 2026
+
+### 11. A review of my previous project, applied here
+
+My previous project got a second review, and three commits came out of it: a tested YAML contract with new tests, a scaling decision, and a journal entry.
+
+> **I asked:** "Can you learn the new commits from my previous project? I think we can implement that on this repo. What do you think?"
+
+**The AI proposed** adapting them, and checked each point against this code first:
+
+| Point | Result here |
+| --- | --- |
+| Contract as YAML, checked by a test | Done, after a correction. The old file listed only `200` for all 35 operations, with no sign-in and no errors, and the three create endpoints really answer `201`. Testing it as it was would have locked those mistakes in. |
+| Test for an outdated photo version | No photos here. The same promise is the `409` when two people act at once, which had no test. |
+| Test that reserves do not leak | No reserves here. The closest match is the user list and the audit log, now tested for each demo role. |
+| Scaling decision | Written as [scaling.md](scaling.md), with a different answer. The previous project can add instances today. This one has three things to fix first, and telemetry is the first part to split. |
+| Comment on the relay lock, and the note on a claim factory | Left out. Neither exists here. |
+
+> **I answered:** "Yes, port it."
+
+**What the tests found:** the README promised a `409` when two people act on the same record. For alarms that was not true. Both people were told they had acknowledged it, and the second name replaced the first. Alarms had no row version. They have one now, with a migration that changes no table, because PostgreSQL already keeps the value.
+
+The first idea for that test was to send two requests at once and hope that they collide. Instead, the test locks the row, waits until both requests are queued behind it, and then lets go. It was run without the fix first, and failed as it should.
+
+**Decision: accepted.**
+
+**Lesson:** a promise in the README needs a test for each kind of record it covers, not only for the one I had in mind.

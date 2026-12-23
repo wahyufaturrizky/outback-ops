@@ -42,9 +42,9 @@ public static class PermitEndpoints
             var q = db.Permits.AsQueryable();
             if (status is not null) q = q.Where(p => p.Status == status);
             return await Rows(q.OrderByDescending(p => p.UpdatedAt));
-        });
+        }).ProducesProblem(400);
 
-        g.MapGet("/{id:guid}", async (Guid id, AppDb db, CurrentUser me) => await Detail(db, me, id));
+        g.MapGet("/{id:guid}", async (Guid id, AppDb db, CurrentUser me) => await Detail(db, me, id)).ProducesProblem(404);
 
         g.MapPost("/", async (PermitInput input, AppDb db, CurrentUser me) =>
         {
@@ -69,8 +69,8 @@ public static class PermitEndpoints
             db.Permits.Add(permit);
             db.Activities.Add(Workflow.Record("Permit", permit.Id, "requested", user, null));
             await db.SaveChangesAsync();
-            return Results.Created($"/api/permits/{permit.Id}", await Detail(db, me, permit.Id));
-        }).RequireAuthorization(Permission.RequestPermit);
+            return TypedResults.Created($"/api/permits/{permit.Id}", await Detail(db, me, permit.Id));
+        }).RequireAuthorization(Permission.RequestPermit).ProducesProblem(404);
 
         g.MapPost("/{id:guid}/{action}", async (Guid id, string action, ActionInput input, AppDb db, CurrentUser me) =>
         {
@@ -100,7 +100,7 @@ public static class PermitEndpoints
             db.Activities.Add(Workflow.Record("Permit", permit.Id, Workflow.Words(step.To.ToString()), user, note));
             await db.SaveChangesAsync();
             return await Detail(db, me, id);
-        });
+        }).WithSteps(Steps).ProducesProblem(404).ProducesProblem(409);
     }
 
     private static async Task<PermitRow[]> Rows(IQueryable<Permit> q) =>
