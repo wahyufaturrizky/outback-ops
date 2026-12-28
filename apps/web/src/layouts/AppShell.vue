@@ -10,6 +10,7 @@ import {
 import { useSession, P } from '@/stores/session'
 import { live, startTelemetry, stopTelemetry } from '@/lib/telemetry'
 import AssistantPanel from '@/components/AssistantPanel.vue'
+import SiteFooter from '@/components/SiteFooter.vue'
 
 const session = useSession()
 const router = useRouter()
@@ -109,17 +110,28 @@ onBeforeUnmount(stopTelemetry)
     </v-menu>
   </v-app-bar>
 
-  <v-main>
-    <router-view v-slot="{ Component, route }">
-      <transition name="fade" mode="out-in">
-        <component :is="Component" :key="route.path" />
-      </transition>
-    </router-view>
+  <v-main class="main">
+    <div class="content">
+      <router-view v-slot="{ Component, route }">
+        <transition name="fade" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </transition>
+      </router-view>
+    </div>
+    <SiteFooter class="credit" />
   </v-main>
   <AssistantPanel />
 </template>
 
 <style scoped>
+/* Keeps the footer at the bottom of the window on short pages. */
+.main {
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1 0 auto;
+}
 .nav {
   background-image: linear-gradient(180deg, #0e3b4f 0%, #0a2a39 70%, #3a1d12 140%) !important;
 }
@@ -174,5 +186,7 @@ onBeforeUnmount(stopTelemetry)
 }
 @media (max-width: 600px) {
   .live-chip { display: none; }
+  /* Room for the floating assistant button, which would cover the link. */
+  .main .credit { padding-bottom: 92px; }
 }
 </style>

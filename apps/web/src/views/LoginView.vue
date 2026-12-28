@@ -5,6 +5,7 @@ import { useForm } from 'vee-validate'
 import { z } from 'zod'
 import { mdiArrowRight, mdiMicrosoft, mdiEyeOutline, mdiEyeOffOutline, mdiLanConnect, mdiCheckCircle } from '@mdi/js'
 import OutbackScene from '@/scenes/OutbackScene.vue'
+import SiteFooter from '@/components/SiteFooter.vue'
 import { http, messageOf } from '@/api/client'
 import { useAuthConfig } from '@/api/queries'
 import { useSession } from '@/stores/session'
@@ -161,6 +162,7 @@ onMounted(async () => {
         </div>
       </div>
     </section>
+    <SiteFooter class="credit" />
   </div>
 </template>
 
@@ -168,8 +170,12 @@ onMounted(async () => {
 .login {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 1fr auto;
   min-height: 100dvh;
   background: rgb(var(--v-theme-background));
+}
+.credit {
+  grid-column: 1 / -1;
 }
 .stage {
   position: relative;
@@ -318,6 +324,7 @@ onMounted(async () => {
 @media (max-width: 960px) {
   .login {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   .stage {
     min-height: 380px;
