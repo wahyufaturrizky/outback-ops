@@ -7,3 +7,6 @@
 - Detail drawers driven by the URL need `disable-route-watcher`, or Vuetify closes them on the query change.
 - Enum names to words: `label()` in `src/lib/format.ts`. Status colours: `tone()`.
 - Check visual changes in the browser, in both themes. Type checks miss CSS and run-time worker errors.
+- 3D scenes: `ScenePanel.vue` shows one, `src/scenes/kit.ts` runs it, `models.ts` has the shared models. Load a scene with a dynamic
+  `import()` so Three.js stays out of the main bundle. What a scene shows is worked out in `state.ts`, which has no Three.js and is tested.
+- A scene is an extra: its canvas is hidden from screen readers, so every figure and click in it must also be on the page.

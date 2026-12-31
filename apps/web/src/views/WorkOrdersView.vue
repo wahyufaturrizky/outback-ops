@@ -9,6 +9,7 @@ import { useSession, P } from '@/stores/session'
 import { PageHeader, StatusChip } from '@/components/ui'
 import WorkflowPanel from '@/components/WorkflowPanel.vue'
 import WorkOrderForm from '@/components/WorkOrderForm.vue'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
 import { date, dateTime, label } from '@/lib/format'
 
 const route = useRoute()
@@ -49,6 +50,10 @@ const headers = [
 
 const act = usePost<ActionInput & { action: string }, WorkOrderDetail>((b) => `/work-orders/${selected.value}/${b.action}`, [keys.workOrders, keys.wells])
 const run = (action: string, input: ActionInput) => act.mutate({ action, ...input }, { onSuccess: () => detail.refetch() })
+
+const loadScene = () => import('@/scenes/orders')
+const scene = computed(() => ({ counts: counts.value, selected: detail.data.value?.workOrder.status }))
+const signs = computed<Sign[]>(() => stages.map((s) => ({ id: s, text: `${label(s)} · ${counts.value[s]}` })))
 </script>
 
 <template>
@@ -56,6 +61,9 @@ const run = (action: string, input: ActionInput) => act.mutate({ action, ...inpu
     <PageHeader title="Work orders" subtitle="Raised in the field, reviewed by engineering, approved by the supervisor, done by the crew.">
       <v-btn v-if="session.can(P.raiseWorkOrder)" color="secondary" :prepend-icon="mdiPlus" @click="creating = true">Raise work order</v-btn>
     </PageHeader>
+
+    <ScenePanel v-if="list.data.value" class="mb-4" title="From the field to finished" :load="loadScene" :state="scene" :signs="signs" :height="300"
+                note="One crate is one work order, up to 18 for each step. The ute stands where most open work waits, or where the work order you open is. Drag to turn." />
 
     <div class="pipeline mb-4">
       <div v-for="(s, i) in stages" :key="s" class="stage">
@@ -147,7 +155,7 @@ const run = (action: string, input: ActionInput) => act.mutate({ action, ...inpu
 }
 @media (max-width: 700px) {
   .pipeline {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .arrow {
     display: none;

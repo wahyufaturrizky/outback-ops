@@ -7,6 +7,8 @@ import type { Role, UserRow } from '@/api/types'
 import { useSession, P } from '@/stores/session'
 import { PageHeader } from '@/components/ui'
 import { ago, dateTime, num } from '@/lib/format'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
+import { podiums } from '@/scenes/state'
 
 const session = useSession()
 const canManage = computed(() => session.can(P.manageUsers))
@@ -43,11 +45,22 @@ const seconds = (ms: number) => `${num(ms / 1000, 1)} s`
 
 /** A role-by-permission grid, so the access model can be read at a glance. */
 const permissions = computed(() => [...new Set((roles.data.value ?? []).flatMap((r) => r.permissions))])
+
+const loadScene = () => import('@/scenes/access')
+const scene = computed(() => podiums(roles.data.value ?? [], users.data.value))
+const signs = computed<Sign[]>(() => (roles.data.value ?? []).map((r, i) => {
+  const people = scene.value[i]?.people
+  return { id: r.role, text: people == null ? r.label : `${r.label} · ${people}` }
+}))
 </script>
 
 <template>
   <div class="page">
     <PageHeader title="Users & roles" subtitle="Who can do what. Every change is in the audit log." />
+
+    <ScenePanel v-if="roles.data.value?.length && !(canManage && users.isPending.value)" class="mb-4" title="Who holds the keys" :load="loadScene" :state="scene" :signs="signs" pickable :height="300"
+                :note="`The higher the podium, the more a role may do. ${canManage ? 'The people on top have that role, 7 at most.' : 'One figure stands for each role.'} Click for the access model, drag to turn.`"
+                @pick="tab = 'matrix'" />
 
     <v-tabs v-model="tab" color="secondary" class="mb-4">
       <v-tab v-if="canManage" value="users">People</v-tab>

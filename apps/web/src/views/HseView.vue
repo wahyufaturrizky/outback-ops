@@ -11,6 +11,8 @@ import type { ActionInput, IncidentDetail, IncidentRow, IncidentType } from '@/a
 import { useSession, P } from '@/stores/session'
 import { KpiTile, PageHeader, StatusChip } from '@/components/ui'
 import WorkflowPanel from '@/components/WorkflowPanel.vue'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
+import { INCIDENTS } from '@/scenes/state'
 import { dateTime, label, monthLabel } from '@/lib/format'
 import { useChartBase } from '@/lib/charts'
 import { zodSchema } from '@/lib/forms'
@@ -74,6 +76,9 @@ const headers = [
 
 const act = usePost<ActionInput & { action: string }, IncidentDetail>((b) => `/hse/incidents/${selected.value}/${b.action}`, [keys.hse])
 const run = (action: string, input: ActionInput) => act.mutate({ action, ...input }, { onSuccess: () => detail.refetch() })
+
+const loadScene = () => import('@/scenes/hse')
+const signs = computed<Sign[]>(() => INCIDENTS.map((t) => ({ id: t, text: `${label(t)} · ${summary.data.value?.byType[t] ?? 0}` })))
 
 // Report form
 const reporting = ref(false)
@@ -140,6 +145,9 @@ const submit = form.handleSubmit(async (v) => {
       <KpiTile title="Near misses" :value="summary.data.value.nearMisses12m" good-when="none" note="Reported in 12 months: more is healthy" :icon="mdiKangaroo" accent="accent" />
       <KpiTile title="Spilled" :value="summary.data.value.spilledKl12m" :digits="1" unit="kL" good-when="none" note="12 months" :icon="mdiWaterAlertOutline" accent="info" />
     </div>
+
+    <ScenePanel v-if="summary.data.value" class="mb-4" title="What happens in the field" :load="loadScene" :state="summary.data.value.byType" :signs="signs" :height="320"
+                note="The higher the plinth, the more reports of that type. Many near misses are a good sign: people report them. Drag to turn." />
 
     <v-row dense class="mb-2">
       <v-col cols="12" lg="8">

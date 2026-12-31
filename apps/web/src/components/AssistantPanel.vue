@@ -139,7 +139,7 @@ function scroll() {
   font: 600 1rem Barlow, sans-serif;
   box-shadow: 0 8px 24px #07273050;
   cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2), background 0.2s;
 }
 .open .v-icon,
 .mark {
@@ -147,7 +147,7 @@ function scroll() {
 }
 .open:hover {
   background: #145470;
-  transform: translateY(-2px);
+  transform: perspective(500px) rotateX(14deg) rotateY(-8deg) translateY(-3px);
 }
 .open.away {
   visibility: hidden;
@@ -167,12 +167,12 @@ section {
   border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
   overflow: hidden;
   transform-origin: bottom right;
-  animation: unfold 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+  animation: unfold 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 @keyframes unfold {
   from {
     opacity: 0;
-    transform: scale(0.85) translateY(16px);
+    transform: perspective(1100px) rotateX(-38deg) rotateY(26deg) scale(0.7);
   }
 }
 header {
@@ -246,12 +246,13 @@ header p {
   border-radius: 16px 16px 16px 4px;
   background: rgba(var(--v-theme-on-surface), 0.06);
   overflow-wrap: anywhere;
-  animation: arrive 0.25s ease-out;
+  transform-origin: left top;
+  animation: arrive 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: perspective(700px) rotateX(-55deg) translateY(10px);
   }
 }
 .words {
@@ -290,11 +291,11 @@ blockquote strong {
   padding: 16px;
 }
 .wait i {
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #f26b1d;
-  animation: blink 1.2s infinite;
+  background: radial-gradient(circle at 32% 28%, #ffd9b8, #f26b1d 48%, #a8410a);
+  animation: bounce 1.2s ease-in-out infinite;
 }
 .wait i:nth-child(2) {
   animation-delay: 0.2s;
@@ -302,9 +303,15 @@ blockquote strong {
 .wait i:nth-child(3) {
   animation-delay: 0.4s;
 }
-@keyframes blink {
+/* Three balls that roll away from the reader and back. */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: perspective(90px) translateZ(0);
+  }
   50% {
-    opacity: 0.2;
+    transform: perspective(90px) translate3d(0, -7px, -70px);
+    opacity: 0.6;
   }
 }
 .chips {

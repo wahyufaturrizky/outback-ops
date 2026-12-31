@@ -26,7 +26,8 @@ export default defineConfig({
         manualChunks: {
           charts: ['echarts', 'vue-echarts'],
           map: ['maplibre-gl'],
-          three: ['three', '@tresjs/core'],
+          three: ['three'],
+          tres: ['@tresjs/core'],
         },
       },
     },

@@ -18,7 +18,7 @@ The data is invented: four fictional fields in real basins (Cooper, Surat, Perth
 | ![Permit to work with its gas test and approval history](docs/images/permit.jpg) | ![Emissions by source against Safeguard baselines](docs/images/emissions.jpg) |
 | **Supervisor:** a hot-work permit after HSE's gas test, ready to approve | **Management:** Scope 1 by source, intensity and Safeguard headroom |
 
-.NET 10 · ASP.NET Core · EF Core · PostgreSQL 17 · SignalR · Vue 3 · Vuetify 4 · ECharts · MapLibre · GSAP · TresJS
+.NET 10 · ASP.NET Core · EF Core · PostgreSQL 17 · SignalR · Vue 3 · Vuetify 4 · ECharts · MapLibre · Three.js · TresJS · GSAP
 
 ## One pump problem, end to end
 

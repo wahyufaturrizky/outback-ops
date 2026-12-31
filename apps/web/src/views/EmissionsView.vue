@@ -7,6 +7,8 @@ import { messageOf } from '@/api/client'
 import { KpiTile, PageHeader } from '@/components/ui'
 import { compact, fieldColours, monthLabel, num } from '@/lib/format'
 import { useChartBase } from '@/lib/charts'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
+import { facilityLevels } from '@/scenes/state'
 
 const { data, isPending, error } = useEmissions()
 const base = useChartBase()
@@ -56,6 +58,13 @@ const facilities = computed(() => {
     ],
   }
 })
+
+const loadScene = () => import('@/scenes/emissions')
+const scene = computed(() => facilityLevels(data.value!.facilities))
+const signs = computed<Sign[]>(() => data.value!.facilities.flatMap((f) => [
+  { id: f.code, text: `${f.name} · ${compact(f.last12MonthsT)} t`, alert: f.covered && f.headroomT < 0 },
+  ...(f.covered ? [{ id: `${f.code}-base`, text: `Baseline ${compact(f.baselineT)} t` }] : []),
+]))
 </script>
 
 <template>
@@ -74,6 +83,9 @@ const facilities = computed(() => {
         <KpiTile title="Methane share" :value="data.methaneSharePercent" :digits="1" unit="%" good-when="none" note="Venting and fugitive" accent="accent" />
         <KpiTile title="Leaks to repair" :value="data.openLeaks" good-when="none" note="Found by LDAR surveys, not yet fixed" :icon="mdiMagnifyScan" accent="error" />
       </div>
+
+      <ScenePanel class="mb-4" title="Facilities against their baseline" :load="loadScene" :state="scene" :signs="signs" :height="340"
+                  note="Each tube is a facility's Scope 1 emissions of the last 12 months, all at one scale. The gold ring is its Safeguard baseline. A warning post is a leak to repair, 3 at most. Drag to turn." />
 
       <v-row dense>
         <v-col cols="12" lg="8">

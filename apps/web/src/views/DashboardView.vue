@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import VChart from 'vue-echarts'
 import { mdiOil, mdiFire, mdiWater, mdiTimerSandComplete, mdiAlertOctagonOutline, mdiShieldCheckOutline, mdiChevronRight } from '@mdi/js'
 import { useAcknowledgeAlarm, useDashboard } from '@/api/queries'
@@ -7,11 +8,14 @@ import { messageOf } from '@/api/client'
 import { useSession, P } from '@/stores/session'
 import { KpiTile, PageHeader, StatusChip, Sparkline } from '@/components/ui'
 import WellMap from '@/components/WellMap.vue'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
+import { tankLevel } from '@/scenes/state'
 import { ago, date, fieldColours, num, shortDate } from '@/lib/format'
 import { useChartBase } from '@/lib/charts'
 import { history, latest } from '@/lib/telemetry'
 
 const session = useSession()
+const router = useRouter()
 const { data, isPending, error } = useDashboard()
 const ack = useAcknowledgeAlarm()
 const base = useChartBase()
@@ -66,6 +70,30 @@ const statusDonut = computed(() => {
     }],
   }
 })
+
+const loadScene = () => import('@/scenes/operations')
+const scene = computed(() => {
+  const d = data.value!
+  return {
+    oil: tankLevel(d.oilBbl),
+    producing: d.wellsByStatus.Producing ?? 0,
+    wells: d.wells.length,
+    alarms: d.openAlarms,
+    workOrders: d.openWorkOrders,
+    permits: d.activePermits,
+  }
+})
+const signs = computed<Sign[]>(() => {
+  const d = data.value!
+  return [
+    { id: '/wells', text: `${scene.value.producing} of ${d.wells.length} wells producing${d.openAlarms ? ` · alarms ${d.openAlarms}` : ''}`, alert: d.openAlarms > 0 },
+    { id: 'oil', text: `Oil ${num(d.oilBbl.value)} bbl/d` },
+    { id: '/work-orders', text: `Open work orders · ${d.openWorkOrders}` },
+    { id: '/permits', text: `Active permits · ${d.activePermits}` },
+    { id: '/hse', text: `${d.daysSinceLostTime} days without LTI` },
+    { id: '/emissions', text: 'Emissions' },
+  ]
+})
 </script>
 
 <template>
@@ -84,6 +112,10 @@ const statusDonut = computed(() => {
         <KpiTile title="Deferred oil" :value="data.deferredBbl" unit="bbl" good-when="none" note="Below each well's good day" :icon="mdiAlertOctagonOutline" accent="error" />
         <KpiTile title="Since last LTI" :value="data.daysSinceLostTime" unit="days" good-when="none" note="Lost-time injury" :icon="mdiShieldCheckOutline" accent="success" />
       </div>
+
+      <ScenePanel class="mb-4" title="The operation in 3D" :load="loadScene" :state="scene" :signs="signs" pickable :height="340"
+                  note="A diagram, not a real site. Tanks fill with yesterday's oil against the 7-day average, and a crate is an open work order (12 at most). Click a place to open its page, drag to turn."
+                  @pick="router.push" />
 
       <v-row dense>
         <v-col cols="12" lg="8">

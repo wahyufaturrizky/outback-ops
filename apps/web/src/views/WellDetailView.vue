@@ -11,6 +11,7 @@ import { useSession, P } from '@/stores/session'
 import { PageHeader, Sparkline, StatusChip } from '@/components/ui'
 import DynaCardChart from '@/components/DynaCardChart.vue'
 import WorkOrderForm from '@/components/WorkOrderForm.vue'
+import ScenePanel from '@/components/ScenePanel.vue'
 import { history, latest } from '@/lib/telemetry'
 import { ago, date, label, num, shortDate } from '@/lib/format'
 import { useChartBase } from '@/lib/charts'
@@ -60,6 +61,17 @@ const production = computed(() => {
       { name: 'Water kL', type: 'line', smooth: true, showSymbol: false, color: '#8a949a', lineStyle: { type: 'dashed' }, data: p.map((x) => x.waterKl) },
     ],
   }
+})
+
+const loadScene = () => import('@/scenes/wellsite')
+const lifts: Record<string, string> = {
+  Esp: 'An electric pump at the bottom pushes the fluid up. Power comes down the cable.',
+  GasLift: 'Compressed gas goes in through the gold valves. The bubbles grow as they rise and lift the fluid.',
+  Flowing: 'The pressure underground is enough: nothing pumps.',
+}
+const wellsite = computed(() => {
+  const w = data.value!.well
+  return { lift: w.lift, type: w.type, running: reading.value?.running ?? w.status !== 'ShutIn' }
 })
 
 function raised(id: string) {
@@ -132,7 +144,9 @@ function raised(id: string) {
             <v-card-text>
               <Pumpjack3D v-if="isRodPump" :spm="reading?.spm || data.well.strokesPerMin" :running="reading?.running ?? data.well.status !== 'ShutIn'"
                           :dark="theme.current.value.dark" />
-              <p v-else class="muted">{{ label(data.well.lift) }} well. Live pressures and rates are above.</p>
+              <ScenePanel v-else :key="data.well.id" bare title="Wellsite" :load="loadScene" :state="wellsite" :height="320"
+                          :signs="[{ id: 'lift', text: `${label(data.well.lift)} · ${num(data.well.depthM)} m deep` }]"
+                          :note="`${lifts[data.well.lift] ?? ''} A diagram, not to scale.`" />
             </v-card-text>
           </v-card>
         </v-col>

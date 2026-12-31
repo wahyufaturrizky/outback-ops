@@ -10,6 +10,7 @@ import type { ActionInput, PermitDetail, PermitRow, PermitType } from '@/api/typ
 import { useSession, P } from '@/stores/session'
 import { PageHeader, StatusChip } from '@/components/ui'
 import WorkflowPanel from '@/components/WorkflowPanel.vue'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
 import { dateTime, label } from '@/lib/format'
 import { zodSchema } from '@/lib/forms'
 
@@ -41,6 +42,18 @@ const headers = [
 
 const act = usePost<ActionInput & { action: string }, PermitDetail>((b) => `/permits/${selected.value}/${b.action}`, [keys.permits])
 const run = (action: string, input: ActionInput) => act.mutate({ action, ...input }, { onSuccess: () => detail.refetch() })
+
+const loadScene = () => import('@/scenes/permits')
+const scene = computed(() => (list.data.value ?? []).filter((p) => p.status !== 'Closed' && p.status !== 'Rejected').map(({ id, type, status }) => ({ id, type, status })))
+const signs = computed<Sign[]>(() => {
+  const count = (status: string) => scene.value.filter((p) => p.status === status).length
+  return [
+    { id: 'requested', text: `Requested · ${count('Requested')}` },
+    { id: 'checked', text: `HSE checked · ${count('HseChecked')}` },
+    { id: 'approved', text: `Approved · ${count('Approved')}` },
+    { id: 'active', text: `Active on site · ${count('Active')}` },
+  ]
+})
 
 // Request form
 const requesting = ref(false)
@@ -98,6 +111,10 @@ const submit = form.handleSubmit(async (v) => {
     <PageHeader title="Permits to work" subtitle="No work on a live well without a permit: HSE checks it (with a gas test where needed), a supervisor approves it.">
       <v-btn v-if="session.can(P.requestPermit)" color="secondary" :prepend-icon="mdiPlus" @click="requesting = true">Request permit</v-btn>
     </PageHeader>
+
+    <ScenePanel v-if="list.data.value" class="mb-4" title="At the gate" :load="loadScene" :state="scene" :signs="signs" pickable :height="320"
+                note="One person is one open permit. The gate lets in active permits only, and each kind of work has its own place inside. Click a person to open the permit, drag to turn."
+                @pick="select" />
 
     <v-row dense class="mb-2">
       <v-col cols="12" md="8">

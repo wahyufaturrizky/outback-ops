@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useDisplay, useTheme } from 'vuetify'
 import { useQueryClient } from '@tanstack/vue-query'
@@ -52,7 +52,18 @@ async function logout() {
   router.push({ name: 'login' })
 }
 
-onMounted(startTelemetry)
+/** Small 3D pictures for the menu. Until they are drawn, and without WebGL, the menu shows its line icons. */
+const pictures = shallowRef<Record<string, string>>({})
+onMounted(() => {
+  startTelemetry()
+  setTimeout(async () => {
+    try {
+      pictures.value = (await import('@/scenes/menu-icons')).drawMenuIcons()
+    } catch (error) {
+      console.warn('The 3D menu pictures could not be drawn.', error)
+    }
+  }, 300)
+})
 onBeforeUnmount(stopTelemetry)
 </script>
 
@@ -63,7 +74,14 @@ onBeforeUnmount(stopTelemetry)
       <span v-if="!rail || !mdAndUp">Outback Ops</span>
     </div>
     <v-list nav density="comfortable" class="px-2">
-      <v-list-item v-for="m in menu" :key="m.to" :to="m.to" :prepend-icon="m.icon" :title="m.title" :exact="m.to === '/'" rounded="lg" active-class="nav-active" />
+      <v-list-item v-for="m in menu" :key="m.to" :to="m.to" :title="m.title" :exact="m.to === '/'" rounded="lg" active-class="nav-active">
+        <template #prepend>
+          <span class="cube">
+            <img v-if="pictures[m.to]" :src="pictures[m.to]" alt="" width="34" height="34" />
+            <v-icon v-else :icon="m.icon" />
+          </span>
+        </template>
+      </v-list-item>
     </v-list>
     <template #append>
       <div v-if="!rail || !mdAndUp" class="field-note">
@@ -113,7 +131,7 @@ onBeforeUnmount(stopTelemetry)
   <v-main class="main">
     <div class="content">
       <router-view v-slot="{ Component, route }">
-        <transition name="fade" mode="out-in">
+        <transition name="page" mode="out-in">
           <component :is="Component" :key="route.path" />
         </transition>
       </router-view>
@@ -154,6 +172,34 @@ onBeforeUnmount(stopTelemetry)
   color: #fff !important;
   box-shadow: inset 3px 0 0 #f26b1d;
 }
+/* The sidebar is dark in both themes, so its text is always light. */
+.nav :deep(.v-list-item) {
+  color: #fff;
+}
+.cube {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: 0 14px 0 -5px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.v-list-item:hover /* The sidebar is dark in both themes, so its text is always light. */
+.nav :deep(.v-list-item) {
+  color: #fff;
+}
+.cube {
+  transform: perspective(160px) rotateY(-24deg) rotateX(10deg) scale(1.18);
+}
+:deep(.nav-active) .cube,
+.nav-active /* The sidebar is dark in both themes, so its text is always light. */
+.nav :deep(.v-list-item) {
+  color: #fff;
+}
+.cube {
+  transform: perspective(160px) rotateY(16deg) scale(1.14);
+}
 .field-note {
   margin: 12px 16px 18px;
   padding: 10px 12px;
@@ -176,13 +222,22 @@ onBeforeUnmount(stopTelemetry)
   background: currentColor;
   margin-right: 6px;
 }
+/* A lit ball, with a ring that circles it in space. */
 .pulse.live {
-  animation: pulse 1.6s infinite;
+  position: relative;
+  background: radial-gradient(circle at 32% 28%, #ffffffd0, transparent 45%), currentColor;
 }
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 currentColor; }
-  70% { box-shadow: 0 0 0 7px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
+.pulse.live::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  animation: orbit 2.4s linear infinite;
+}
+@keyframes orbit {
+  from { transform: perspective(60px) rotateZ(-20deg) rotateX(72deg) rotateY(0); }
+  to { transform: perspective(60px) rotateZ(-20deg) rotateX(72deg) rotateY(360deg); }
 }
 @media (max-width: 600px) {
   .live-chip { display: none; }

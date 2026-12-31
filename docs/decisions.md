@@ -12,8 +12,10 @@ The stack and the reason for each choice. The story behind them is in the [AI jo
 | HTTP | axios | Interceptors attach the token and handle an expired session in one place. |
 | Session and UI state | Pinia | Only the signed-in user, the token and preferences. |
 | Forms | VeeValidate + Zod 4 | Typed rules written once. The official adapter only supports Zod 3, so a 20-line adapter in `src/lib/forms.ts` connects them, with its own tests. |
-| Login animation | SVG + GSAP | Light, sharp on every screen, and it can pause for people who ask for reduced motion. |
-| 3D | TresJS | One lazy-loaded pumpjack on the well page. |
+| 3D scenes | Three.js, with a small kit in `src/scenes` | One scene on the sign-in page and one for each menu, drawn from the page's own data. Every model is built in code, so there are no model files to download. Three.js loads after the page, and a scene that is off screen or has nothing to move draws nothing. |
+| 3D pumpjack on the well page | TresJS | Built first, and it works. New scenes use the kit. |
+| Without WebGL | SVG + GSAP | The first sign-in scene is kept for browsers that cannot draw 3D. |
+| Page and panel transitions | CSS 3D transforms | No library, and one rule in `styles.css` turns them off for people who ask for reduced motion. |
 | Charts | ECharts (`vue-echarts`) | Trends, dynamometer cards and stacked emissions. |
 | Map | MapLibre GL 6 with free CARTO tiles | Wells across Australian basins with no API key. Its worker URL is set explicitly, because Vite moves the file. |
 | Live data | `@microsoft/signalr` | Matches the backend hub. |

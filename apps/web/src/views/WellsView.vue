@@ -6,6 +6,7 @@ import { useWells } from '@/api/queries'
 import { messageOf } from '@/api/client'
 import { PageHeader, Sparkline, StatusChip } from '@/components/ui'
 import WellMap from '@/components/WellMap.vue'
+import ScenePanel, { type Sign } from '@/components/ScenePanel.vue'
 import { history, latest } from '@/lib/telemetry'
 import { label, num } from '@/lib/format'
 import type { WellRow } from '@/api/types'
@@ -35,6 +36,26 @@ const headers = [
 ]
 
 const open = (_: unknown, { item }: { item: WellRow }) => router.push({ name: 'well', params: { id: item.id } })
+
+const loadScene = () => import('@/scenes/wells')
+const matches = (w: WellRow) => !search.value || `${w.code} ${w.name}`.toLowerCase().includes(search.value.trim().toLowerCase())
+const scene = computed(() => {
+  const shown = new Set(rows.value.filter(matches).map((w) => w.id))
+  return (data.value ?? []).map((w) => {
+    const reading = latest.get(w.id)
+    const isRunning = reading ? reading.running : w.status !== 'ShutIn' && w.status !== 'Maintenance'
+    return {
+      id: w.id, field: w.fieldName, pumpjack: w.lift === 'RodPump', status: w.status, shown: shown.has(w.id),
+      // Half strokes are close enough to look right, and keep the scene from being told about every tiny change.
+      spm: isRunning ? Math.round((reading?.spm || w.strokesPerMin) * 2) / 2 : 0,
+    }
+  })
+})
+const signs = computed<Sign[]>(() => fields.value.map((f) => {
+  const list = scene.value.filter((w) => w.field === f && w.shown)
+  const alarms = list.filter((w) => w.status === 'Alarm').length
+  return { id: f, text: `${f} · wells ${list.length}${alarms ? ` · ${alarms} in alarm` : ''}`, alert: alarms > 0 }
+}))
 </script>
 
 <template>
@@ -47,6 +68,10 @@ const open = (_: unknown, { item }: { item: WellRow }) => router.push({ name: 'w
     </PageHeader>
 
     <v-alert v-if="error" type="error" variant="tonal">{{ messageOf(error) }}</v-alert>
+
+    <ScenePanel v-if="data?.length" class="mb-4" title="Every well in 3D" :load="loadScene" :state="scene" :signs="signs" pickable :height="360"
+                note="Green is producing, red is an alarm, yellow is maintenance and grey is shut in. Rod pumps nod at their live strokes per minute. The filters below apply here too. Click a well to open it, drag to turn."
+                @pick="(id) => router.push({ name: 'well', params: { id } })" />
 
     <v-card>
       <div class="d-flex flex-wrap ga-3 pa-4">

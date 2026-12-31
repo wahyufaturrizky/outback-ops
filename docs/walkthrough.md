@@ -61,7 +61,9 @@ has a button on the sign-in page. The password is `demo1234`.
 
 ## Things to notice
 
-- **Light and dark.** The sun or moon in the top bar switches theme. Charts, the map and the 3D scene follow.
-- **Reduced motion.** With reduced motion turned on in the operating system, the sign-in scene stands still.
+- **Light and dark.** The sun or moon in the top bar switches theme. Charts, the map and the 3D scenes follow.
+- **Reduced motion.** With reduced motion turned on in the operating system, the 3D scenes stand still and pages change without a turn.
+- **3D on each menu.** Drag a scene to turn it. In **Wells**, click a well in the scene to open it. **Hide 3D** hides the
+  scenes on every menu, and the browser remembers it.
 - **The first visit to the hosted demo** can take longer while the free API wakes. The sign-in page starts waking it at once
   and shows **Waking the server…** until it answers, then **Server ready**.

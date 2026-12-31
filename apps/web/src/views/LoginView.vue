@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useForm } from 'vee-validate'
 import { z } from 'zod'
 import { mdiArrowRight, mdiMicrosoft, mdiEyeOutline, mdiEyeOffOutline, mdiLanConnect, mdiCheckCircle } from '@mdi/js'
-import OutbackScene from '@/scenes/OutbackScene.vue'
+import LoginScene from '@/scenes/LoginScene.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import { http, messageOf } from '@/api/client'
 import { useAuthConfig } from '@/api/queries'
@@ -93,7 +93,7 @@ onMounted(async () => {
 <template>
   <div class="login">
     <section class="stage">
-      <OutbackScene :pace="pace" />
+      <LoginScene :pace="pace" />
       <div class="shade" />
       <header class="brand">
         <img src="/favicon.svg" alt="" width="38" height="38" />
@@ -191,7 +191,7 @@ onMounted(async () => {
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #0b1424d9 0%, #0b142466 30%, #0b142400 55%);
+  background: linear-gradient(180deg, #0b1424d9 0%, #0b142480 34%, #0b14244d 52%, #0b142400 66%);
   pointer-events: none;
 }
 .brand,
@@ -284,12 +284,13 @@ onMounted(async () => {
   color: rgb(var(--v-theme-on-surface));
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s;
 }
 .person:hover:not(:disabled) {
   border-color: rgb(var(--v-theme-secondary));
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px -10px rgb(var(--v-theme-secondary));
+  /* The card swings towards the scene like a door. */
+  transform: perspective(700px) rotateY(-7deg) rotateX(2deg) translateZ(14px);
+  box-shadow: 12px 14px 24px -14px rgb(var(--v-theme-secondary));
 }
 .person:disabled {
   opacity: 0.6;
@@ -315,11 +316,14 @@ onMounted(async () => {
   color: rgba(var(--v-theme-on-surface), 0.62);
 }
 .go {
-  transition: transform 0.2s;
+  transition: transform 0.25s;
   color: rgb(var(--v-theme-secondary));
 }
 .person:hover .go {
   transform: translateX(4px);
+}
+.person:hover .face {
+  animation: turn-coin 0.7s ease-out;
 }
 @media (max-width: 960px) {
   .login {

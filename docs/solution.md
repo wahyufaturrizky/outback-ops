@@ -8,12 +8,28 @@ system would still need.
 | Ask | Answer |
 | --- | --- |
 | Vue web app with an oil and gas look | Vuetify 4 with two custom themes: `outback` (sand and red earth) and `outbackNight` (deep teal). Barlow Condensed for figures, as on a control-room screen. |
-| Animated sign-in: pumpjack, kangaroo, truck | An SVG outback at dusk animated with GSAP. The pumpjack's beam, crank and pitman arm move by real linkage geometry. A tanker drives in, stops at the tanks and loads. A kangaroo and joey hop through. All of it pauses for people who ask for reduced motion. |
+| Animated sign-in: pumpjack, kangaroo, truck | A low-poly 3D outback at sunset, drawn with Three.js. The pumpjack nods, a tanker drives in and loads at the tanks, and a kangaroo and joey hop through. It stands still for people who ask for reduced motion. Without WebGL, a flat SVG scene takes its place. |
+| 3D for each menu | Seven scenes drawn from the page's own data, and a small 3D picture beside each menu name. Every figure in a scene is also on the page as text, and **Hide 3D** turns the scenes off. See [3D scenes](#3d-scenes). |
 | Demo users like the previous project | Five people, one per role, each a one-click button with a shared demo password. |
 | .NET backend | .NET 10 (long-term support), ASP.NET Core minimal APIs, EF Core and PostgreSQL. |
 | Auth with roles, login and register | Email and password with ASP.NET Core's `PasswordHasher`, JWT bearer tokens, six roles mapped to permissions. |
 | RBAC with free Microsoft sign-in | Microsoft Entra ID proves who someone is. Their role lives in our database, so it works for any Microsoft account and costs nothing. See [Microsoft sign-in](#microsoft-sign-in). |
 | Neon, GitHub, Vercel | Neon for PostgreSQL, GitHub Actions for CI, Vercel for the web app. The API is on Railway, because Vercel cannot run .NET and Render needs a card. See journal scenarios [2](ai-journal.md#2-vercel-cannot-run-net) and [10](ai-journal.md#10-no-card-for-the-api). |
+
+## 3D scenes
+
+| Menu | What the scene shows | Click |
+| --- | --- | --- |
+| Operations | The whole site: tanks fill with yesterday's oil against the 7-day average, crates are open work orders | A place opens its page |
+| Wells | Every well on its field's plot, coloured by status. Rod pumps nod at their live strokes per minute | A well opens |
+| Work orders | The five steps from raised to completed, one crate for each order | |
+| Permits to work | One person for each open permit. Only active permits are past the gate | A person opens the permit |
+| HSE | One plinth for each type of report, higher for more reports | |
+| Emissions | One tube for each facility, with a ring at its Safeguard baseline | |
+| Users & roles | One podium for each role, higher for more permissions | A podium opens the access model |
+
+A well without a rod pump has a cutaway of its electric pump, gas lift or natural flow. The scenes are diagrams, not
+to scale, and each one says so or says how to read it.
 
 ## Roles and permissions
 

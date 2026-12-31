@@ -19,6 +19,7 @@ The AI writes most of the code. My part is to set the direction, approve or reje
 | 9 | [An assistant, copied from my previous project](#9-an-assistant-copied-from-my-previous-project) | Same design, two chips and two buttons |
 | 10 | [No card for the API](#10-no-card-for-the-api) | Moved from Render to Railway |
 | 11 | [A review of my previous project, applied here](#11-a-review-of-my-previous-project-applied-here) | Adapted, not copied. One real bug found |
+| 12 | [3D on every menu](#12-3d-on-every-menu) | Shipped. Replaces the flat sign-in scene of scenario 3 |
 
 ## 18 December 2026
 
@@ -188,3 +189,30 @@ The first idea for that test was to send two requests at once and hope that they
 **Decision: accepted.**
 
 **Lesson:** a promise in the README needs a test for each kind of record it covers, not only for the one I had in mind.
+
+## 31 December 2026
+
+### 12. 3D on every menu
+
+> **I asked:** "Can you make 3D for each animation on here, and add a 3D visual for each menu? You can reference my other project."
+
+**The AI built** on the 3D kit of that project instead of starting over:
+
+| Part | Result |
+| --- | --- |
+| Sign-in | The flat SVG scene became a 3D one. The SVG stays for browsers without WebGL |
+| Menus | One scene for each of the seven, drawn from the page's own data, and a 3D picture beside each menu name |
+| Other animations | Pages, tabs, cards and the assistant panel turn in 3D with CSS, without a library |
+| Models | All built in code, the kangaroo too. In scenario 3 the AI said that a 3D kangaroo needs a rigged model that is hard to find. Simple shapes that hop were enough |
+
+**What the browser checks found:**
+
+| Problem | Fix |
+| --- | --- |
+| On a phone, signs covered each other | A sign that would cover another one moves below it |
+| On a phone, the work order steps ran off the page | Two columns instead of three. This one was older than the 3D |
+| Menu names were black on the dark sidebar in the dark theme | The colour is set on the menu item itself. Also older |
+
+**The cost:** Three.js adds about 190 kB, compressed, and now the sign-in page loads it too. It loads after the form, over a plain sunset, so signing in does not wait for it.
+
+**Decision: shipped.** I had asked to push and deploy it once it was finished. This replaces the sign-in part of scenario 3. Every figure in a scene is also on the page as text, so nobody needs the 3D to do their work.
